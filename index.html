@@ -471,6 +471,20 @@ button.bc{cursor:pointer}button.bc:hover{filter:brightness(1.15)}
 .bwhere li{padding:7px 11px;border-radius:9px;background:var(--soft);border-left:4px solid var(--ink);font-size:15px}
 .bwhere li.st-wrong{border-left-color:#7c3aed}.bwhere li.st-miss{border-left-color:#8a8a8a}.bwhere li.st-early{border-left-color:#1d4ed8}.bwhere li.st-late{border-left-color:#e2231a}.bwhere li.st-near{border-left-color:#b77900}
 
+/* transporte: início marcado na partitura, pausar, seguir */
+.tpbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 -4px}
+.tpbar .sp{flex:1}
+.tpinfo{font-weight:600}
+.tpmode{font-size:14px;color:var(--mut);display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tpmode label{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;cursor:pointer;color:var(--ink)}
+.tpmode label:has(input:checked){border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.tpmode input{position:absolute;opacity:0;pointer-events:none}
+.startmk{position:absolute;border:2px solid #e2231a;background:rgba(226,35,26,.07);border-radius:6px;pointer-events:none;z-index:2}
+.startmk span{position:absolute;top:-19px;left:18px;background:#e2231a;color:#fff;font:600 11px/1 Jost,system-ui,sans-serif;padding:3px 7px;border-radius:5px 5px 5px 0;white-space:nowrap}
+.followpill{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:45;border:0;border-radius:999px;padding:12px 18px;font:600 15px/1 Jost,system-ui,sans-serif;background:var(--red);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+body.mic-on .followpill{bottom:104px}
+.bnum{position:absolute;font:italic 600 12.5px/1 Jost,system-ui,sans-serif;color:#666;pointer-events:none;z-index:1}
+
 </style>
 <script>
 /*! abcjs_basic v6.6.4 Copyright © 2009-2024 Paul Rosen and Gregory Dyke (https://abcjs.net) */
@@ -816,6 +830,7 @@ button.bc{cursor:pointer}button.bc:hover{filter:brightness(1.15)}
   <div class="mictune" aria-hidden="true"><i id="mic-needle"></i></div><span id="mic-cents"></span>
   <button id="mic-set" class="btn sm">Ajustes</button><button id="mic-off" class="btn sm">Desligar</button>
 </div>
+<button class="followpill" id="followpill" hidden>↓ Seguir a partitura</button>
 <div class="toast" id="toast" role="status"></div>
 <div class="modal" id="modal"><div class="box" role="dialog" aria-modal="true" id="modal-box"></div></div>
 
@@ -2200,6 +2215,39 @@ function lickAbc(L, show) {
   return `X:1\nM:${L.m}\nL:1/16\nK:${L.k}\n${countAbc(L.abc, show).replace(/\|\s*$/, '')}|]`;
 }
 
+// índice de compasso do abcjs (0, 1, 2…) -> número impresso, como no papel: anacruse = 1, pausa de vários compassos (Z4) conta 4.
+// (os números que o próprio abcjs desenha ficam 1 a mais quando a música começa com |: , por isso desenhamos os nossos)
+function printedMap(tune) {
+  const out = []; let num = 1;
+  for (const line of (tune && tune.lines) || []) {
+    if (!line.staff || !line.staff[0]) continue;
+    const els = (line.staff[0].voices || [])[0] || [];
+    let notes = 0, mm = 0;
+    for (const el of els) {
+      if (el.el_type === 'note') { notes++; if (el.rest && el.rest.type === 'multimeasure') mm = Number(el.rest.text) || 1; }
+      else if (el.el_type === 'bar') { if (notes) { out.push(num); num += mm || 1; } notes = 0; mm = 0; }
+    }
+    if (notes) { out.push(num); num += mm || 1; }
+  }
+  return out;
+}
+// números de compasso desenhados por nós (acima do 1º elemento de cada compasso da 1ª voz)
+function drawBarNums(box, paper, pmap) {
+  for (const x of paper.querySelectorAll('.bnum')) x.remove();
+  if (!pmap || !pmap.length) return;
+  const pr = paper.getBoundingClientRect(), seen = new Set();
+  for (const el of box.querySelectorAll('.abcjs-note.abcjs-v0, .abcjs-rest.abcjs-v0')) {
+    const c = el.getAttribute('class') || '', m = c.match(/abcjs-mm(\d+)/); if (!m || seen.has(m[1])) continue;
+    seen.add(m[1]);
+    const mm = Number(m[1]), L = (c.match(/abcjs-l(\d+)/) || [])[1];
+    if (pmap[mm] == null) continue;
+    const st = box.querySelector(`.abcjs-staff.abcjs-l${L}`), sb = (st || el).getBoundingClientRect();
+    const pbs = box.querySelectorAll(`.abcjs-bar.abcjs-l${L}.abcjs-mm${mm - 1}`), pb = pbs[pbs.length - 1], x = pb ? pb.getBoundingClientRect().left : el.getBoundingClientRect().left - 6;
+    const t = document.createElement('span'); t.className = 'bnum'; t.textContent = pmap[mm];
+    t.style.left = (x - pr.left) + 'px'; t.style.top = (sb.top - pr.top - 19) + 'px';
+    paper.appendChild(t);
+  }
+}
 const Score = {
   render(el, abc, o = {}) {
     el.innerHTML = '';
@@ -2229,7 +2277,9 @@ const Score = {
         evs.push({ beat: Math.round(e.milliseconds) / 1000, pitches, els, rest: isRest, tieCont: !isRest && !pitches.length, bar: Math.max(0, bar), mn: e.measureNumber });
       }
     } catch (e) { }
-    return { v, evs, total, abc };
+    const pmap = printedMap(v);
+    for (const e of evs) e.pn = e.mn != null && pmap[e.mn] != null ? pmap[e.mn] : (e.mn != null ? e.mn : e.bar) + 1;
+    return { v, evs, total, abc, pmap };
   },
   clear(sc, cls) { for (const e of sc.evs) for (const x of e.els) x.classList.remove(...cls); }
 };
@@ -2261,7 +2311,8 @@ const Player = {
     }
     jobs.sort((x, y) => x[0] - y[0]);
     const exp = sc.evs.filter(e => e.pitches.length).map(e => tS + e.beat * spb);
-    this.run = { t0, tS, spb, bpb, end: tS + sc.total * spb, sc, o, taps: [], exp, last: -1, bus, jobs, ji: 0, mic: !!o.mic };
+    this.run = { t0, tS, spb, bpb, end: tS + sc.total * spb, sc, o, taps: [], exp, last: -1, bus, jobs, ji: 0, mic: !!o.mic, noFollow: false };
+    Follow.hide();
     this.pump();
     clearInterval(this.pumpId); this.pumpId = setInterval(() => this.pump(), 120);
     cancelAnimationFrame(this.rafId);
@@ -2286,7 +2337,7 @@ const Player = {
       if (r.last >= 0) for (const x of r.sc.evs[r.last].els) x.classList.remove('hl');
       if (idx >= 0 && beat < r.sc.total) {
         for (const x of r.sc.evs[idx].els) x.classList.add('hl');
-        if (r.o.follow && r.sc.evs[idx].els[0]) { const bx = r.sc.evs[idx].els[0].getBoundingClientRect(); if (bx.top < 90 || bx.bottom > innerHeight - 110) r.sc.evs[idx].els[0].scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+        if (r.o.follow && !r.noFollow && r.sc.evs[idx].els[0]) { const bx = r.sc.evs[idx].els[0].getBoundingClientRect(); if (bx.top < 90 || bx.bottom > innerHeight - 110) { Follow.autoT = performance.now(); r.sc.evs[idx].els[0].scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
       }
       r.last = idx;
     }
@@ -2296,11 +2347,23 @@ const Player = {
   finish() {
     const r = this.run; if (!r) return;
     if (r.last >= 0) for (const x of r.sc.evs[r.last].els) x.classList.remove('hl');
-    this.run = null; cancelAnimationFrame(this.rafId); clearInterval(this.pumpId);
+    this.run = null; cancelAnimationFrame(this.rafId); clearInterval(this.pumpId); Follow.hide();
     if (r.o.onEnd) r.o.onEnd(r);
   },
-  stop(silent) { const r = this.run; if (!r) return; AE.kill(r.bus); clearInterval(this.pumpId); if (r.last >= 0) for (const x of r.sc.evs[r.last].els) x.classList.remove('hl'); this.run = null; cancelAnimationFrame(this.rafId); if (!silent && r.o.onStop) r.o.onStop(); }
+  stop(silent) { const r = this.run; if (!r) return; AE.kill(r.bus); clearInterval(this.pumpId); if (r.last >= 0) for (const x of r.sc.evs[r.last].els) x.classList.remove('hl'); this.run = null; cancelAnimationFrame(this.rafId); Follow.hide(); if (!silent && r.o.onStop) r.o.onStop(); }
 };
+/* ---------- rolar a página à vontade enquanto toca ----------
+   A partitura segue a nota tocada; se a pessoa rolar a página, ela para de seguir e aparece "Seguir a partitura". */
+const Follow = {
+  autoT: 0,
+  user() { const r = Player.run; if (!r || !r.o.follow || r.noFollow) return; r.noFollow = true; const b = $('#followpill'); if (b) b.hidden = false; },
+  hide() { const b = $('#followpill'); if (b) b.hidden = true; },
+  resume() { const r = Player.run; this.hide(); if (!r) return; r.noFollow = false; const e = r.last >= 0 ? r.sc.evs[r.last] : r.sc.evs[0]; if (e && e.els[0]) { this.autoT = performance.now(); e.els[0].scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
+};
+window.addEventListener('wheel', () => Follow.user(), { passive: true });
+window.addEventListener('touchmove', () => Follow.user(), { passive: true });
+window.addEventListener('keydown', e => { if (['PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].includes(e.key) && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) Follow.user(); });
+window.addEventListener('mousedown', e => { if (e.target === document.documentElement && e.clientX >= document.documentElement.clientWidth) Follow.user(); }); // barra de rolagem
 
 /* ---------- análise do teste de precisão ---------- */
 function analyze(r, calibMs) {
@@ -2680,9 +2743,9 @@ function analyzeMic(r, heard, o) {
   for (const x of res) {
     let B = bars.length && bars[bars.length - 1].key === x.bar ? bars[bars.length - 1] : null;
     if (!B) {
-      const mn = x.ev.mn != null ? x.ev.mn : x.bar;
-      seen[mn] = (seen[mn] || 0) + 1;
-      B = { key: x.bar, n: mn + 1, pass: seen[mn], notes: 0, wrong: [], miss: 0, early: [], late: [], near: 0 };
+      const pn = x.ev.pn != null ? x.ev.pn : (x.ev.mn != null ? x.ev.mn : x.bar) + 1;
+      seen[pn] = (seen[pn] || 0) + 1;
+      B = { key: x.bar, n: pn, pass: seen[pn], notes: 0, wrong: [], miss: 0, early: [], late: [], near: 0 };
       bars.push(B);
     }
     x.lbl = `compasso ${B.n}${B.pass > 1 ? ` (${B.pass}ª vez)` : ''}`;
@@ -3681,13 +3744,15 @@ $('#mc-dev').onchange = async e => { State.dev.micDev = e.target.value; State.sa
 /* ================= WIDGET DE PARTITURA (ouvir / contar / testar) ================= */
 function makeEx(root, cfg) {
   const id = cfg.id;
-  root.innerHTML = `
-  <div class="paper"><div class="abc${cfg.finger ? ' ftap' : ''}" id="${id}-abc"></div><div class="countin" id="${id}-cin"></div></div>${cfg.finger ? '<p class="mut fhint">Toque numa nota para ver o dedilhado e ouvir a nota.</p>' : ''}
+  root.innerHTML = `${cfg.transport ? `
+  <div class="tpbar"><span class="tpinfo" id="${id}-tpi"></span><button class="btn sm" data-x="rewind" id="${id}-rw" hidden>⏮ Voltar ao compasso 1</button><span class="sp"></span>
+    <span class="tpmode" role="radiogroup" aria-label="Ao tocar na partitura">Tocar na partitura: <label><input type="radio" name="${id}-tm" value="mark" checked>marca o início</label><label><input type="radio" name="${id}-tm" value="finger">mostra o dedilhado</label></span></div>` : ''}
+  <div class="paper"><div class="abc${cfg.finger || cfg.transport ? ' ftap' : ''}" id="${id}-abc"></div><div class="countin" id="${id}-cin"></div></div>${cfg.finger ? '<p class="mut fhint">Toque numa nota para ver o dedilhado e ouvir a nota.</p>' : ''}
   <div class="ctrl">
     <div class="bpm"><button data-x="minus" aria-label="Menos BPM">−</button><div><div class="big" id="${id}-bpm">70</div><div class="mut bpml">bpm</div></div><button data-x="plus" aria-label="Mais BPM">+</button><input type="range" min="40" max="180" id="${id}-rng" aria-label="Andamento"></div>
     <div class="row">${cfg.count !== false ? `<label class="toggle"><input type="checkbox" id="${id}-cnt"> Mostrar contagem</label>` : ''}${cfg.test ? `<label class="toggle"><input type="checkbox" id="${id}-clk"> Clique durante o teste</label>` : ''}${cfg.soundChoice ? `<label class="toggle"><input type="checkbox" id="${id}-sax"> Som de sax</label>` : ''}${cfg.test ? `<label class="toggle micsw"><input type="checkbox" id="${id}-mic"> ${MIC_ICON} Testar com microfone</label>` : ''}${cfg.pitchPick ? `<label class="f pnote">Tocar na nota <select id="${id}-pn">${PICK_NOTES}</select></label>` : ''}</div>
   </div>
-  <div class="row" style="margin-top:12px"><button class="btn" data-x="listen">${PLAY} Ouvir</button>${cfg.along !== false ? '<button class="btn" data-x="along">Contar junto</button>' : ''}${cfg.test ? '<button class="btn red" data-x="test">● Teste de precisão</button>' : ''}<button class="btn" data-x="stop" hidden>${STOP} Parar</button></div>
+  <div class="row" style="margin-top:12px"><button class="btn" data-x="listen">${PLAY} Ouvir</button>${cfg.along !== false ? '<button class="btn" data-x="along">Contar junto</button>' : ''}${cfg.test ? '<button class="btn red" data-x="test">● Teste de precisão</button>' : ''}${cfg.transport ? '<button class="btn" data-x="pause" hidden>❚❚ Pausar</button>' : ''}<button class="btn" data-x="stop" hidden>${STOP} Parar</button></div>
   ${cfg.test ? `<div class="miclive" id="${id}-ml" hidden><span class="lv"><i></i></span><b class="nt">—</b><span class="st">o microfone está ouvindo: toque o trecho no sax</span></div><button class="tap" id="${id}-tap">Toque aqui no ritmo (ou barra de espaço)</button>
   <div class="result" id="${id}-res"><h3 style="margin-top:6px">resultado</h3>
     <div class="rstats"><div class="stat mstat" hidden><div class="big" id="${id}-score"></div><div class="mut">nota final (0 a 100)</div></div><div class="stat mstat" hidden><div class="big" id="${id}-pp"></div><div class="mut">notas certas</div></div><div class="stat"><div class="big" id="${id}-pct"></div><div class="mut" id="${id}-pctl">na mosca (até 35 ms)</div></div><div class="stat"><div class="big" id="${id}-mean"></div><div class="mut" id="${id}-meanl">tendência média</div></div><div class="stat"><div class="big" id="${id}-mae"></div><div class="mut">erro médio</div></div></div>
@@ -3697,12 +3762,49 @@ function makeEx(root, cfg) {
     <ul class="tips" id="${id}-tips"></ul><p id="${id}-next" style="font-weight:600;font-size:18px"></p></div>` : ''}`;
   const E = { cfg, sc: null, bpm: cfg.bpm || 70, root };
   const q = s => root.querySelector(s);
-  if (cfg.finger) q('#' + id + '-abc').addEventListener('click', ev => {
-    const n = nearNote(q('#' + id + '-abc'), ev, '.abcjs-note'); if (!n || !E.sc || !E.sc.evs) return;
+  const tapMode = () => { const r = root.querySelector(`input[name="${id}-tm"]:checked`); return r ? r.value : 'finger'; };
+  if (cfg.finger || cfg.transport) q('#' + id + '-abc').addEventListener('click', ev => {
+    const mark = cfg.transport && tapMode() === 'mark';
+    const n = nearNote(q('#' + id + '-abc'), ev, mark ? '.abcjs-note, .abcjs-rest' : '.abcjs-note', mark ? 70 : 28); if (!n || !E.sc || !E.sc.evs) return;
     const evs = E.sc.evs; let i = evs.findIndex(x => x.els.some(el => el === n || el.contains(n) || n.contains(el)));
-    if (i < 0) return; while (i > 0 && evs[i].tieCont) i--;
+    if (i < 0) return;
+    if (mark) {
+      const bar = evs[i].pn != null ? evs[i].pn : evs[i].bar + 1;
+      E.setStart(bar);
+      if (E.running && (E.mode === 'listen' || E.mode === 'along')) { Player.stop(true); E.running = false; run(E.mode); } // pula para lá
+      return;
+    }
+    while (i > 0 && evs[i].tieCont) i--;
     const p = evs[i].pitches[0]; if (p) Finger.pop(p.p);
   });
+  // início (marcador): compasso impresso onde o Ouvir / Contar junto / Teste começam
+  E.start = () => cfg.getStart ? Math.max(1, Number(cfg.getStart()) || 1) : 1;
+  E.setStart = n => { if (!cfg.transport) return; cfg.setStart(Math.max(1, Math.round(n) || 1)); E.paused = false; E.paintMark(); paintTp(); };
+  E.refreshStart = () => { E.paintMark(); paintTp(); };
+  const paintTp = () => {
+    if (!cfg.transport) return;
+    const n = E.start();
+    q('#' + id + '-tpi').textContent = n > 1 ? `▶ Começa no compasso ${n}` : '▶ Começa do início';
+    q('#' + id + '-rw').hidden = n <= 1;
+    const l = btn('listen'); if (l) l.innerHTML = `${PLAY} ${E.paused ? 'Continuar' : 'Ouvir'}`;
+  };
+  E.paintMark = () => {
+    const paper = q('.paper'); let mk = paper.querySelector('.startmk');
+    if (cfg.transport && E.sc) drawBarNums(q('#' + id + '-abc'), paper, E.sc.pmap);
+    const n = E.start(), svg = q('#' + id + '-abc'), pm = (E.sc && E.sc.pmap) || [];
+    let mm = n - 1; if (pm.length) { mm = -1; for (let j = 0; j < pm.length; j++) if (pm[j] <= n) mm = j; }
+    const els = !cfg.transport || n <= 1 ? [] : [...svg.querySelectorAll('.abcjs-mm' + mm)].filter(e => /abcjs-(note|rest)/.test(e.getAttribute('class') || ''));
+    if (!els.length) { if (mk) mk.remove(); return; }
+    const L = ((els[0].getAttribute('class') || '').match(/abcjs-l(\d+)/) || [])[1];
+    const pr = paper.getBoundingClientRect(), bx = els.map(e => e.getBoundingClientRect());
+    let x0 = Math.min(...bx.map(b => b.left)) - 8, x1 = Math.max(...bx.map(b => b.right)) + 8;
+    const pbs = svg.querySelectorAll(`.abcjs-bar.abcjs-l${L}.abcjs-mm${mm - 1}`), pb = pbs[pbs.length - 1]; if (pb) x0 = pb.getBoundingClientRect().right + 2;
+    const nbs = [...svg.querySelectorAll(`.abcjs-bar.abcjs-l${L}.abcjs-mm${mm}`)].filter(b => b.getBoundingClientRect().left > Math.min(...bx.map(r => r.left))), nb = nbs[0]; if (nb) x1 = nb.getBoundingClientRect().left - 2;
+    const st = svg.querySelector(`.abcjs-staff.abcjs-l${L}`), sb = st ? st.getBoundingClientRect() : { top: Math.min(...bx.map(b => b.top)), bottom: Math.max(...bx.map(b => b.bottom)) };
+    if (!mk) { mk = document.createElement('div'); mk.className = 'startmk'; mk.innerHTML = '<span>início</span>'; paper.appendChild(mk); }
+    Object.assign(mk.style, { left: (x0 - pr.left) + 'px', top: (sb.top - pr.top - 12) + 'px', width: Math.max(16, x1 - x0) + 'px', height: (sb.bottom - sb.top + 24) + 'px' });
+  };
+  if (cfg.transport) { const ro = new ResizeObserver(() => E.paintMark()); ro.observe(q('#' + id + '-abc')); }
   const cnt = q('#' + id + '-cnt'), clk = q('#' + id + '-clk'), sax = q('#' + id + '-sax'), mic = q('#' + id + '-mic'), pn = q('#' + id + '-pn');
   if (mic) { mic.checked = Mic.supported() && State.dev.useMic !== false; mic.disabled = !Mic.supported(); if (!Mic.supported()) mic.closest('label').title = Mic.why(); mic.onchange = () => { State.dev.useMic = mic.checked; State.saveDev(); paintMic(); }; }
   if (pn) { pn.value = String(State.dev.rtNote == null ? 67 : State.dev.rtNote); pn.onchange = () => { State.dev.rtNote = pn.value === 'any' ? 'any' : Number(pn.value); State.saveDev(); }; }
@@ -3719,12 +3821,13 @@ function makeEx(root, cfg) {
     const pl = typeof cfg.perLine === 'function' ? cfg.perLine() : cfg.perLine, pn = typeof cfg.perLineN === 'function' ? cfg.perLineN() : cfg.perLineN;
     E.sc = Score.render(q('#' + id + '-abc'), cfg.abc(show), { vt: cfg.vt ? cfg.vt() : 0, perLine: pl, perLineN: pn, lines: cfg.lines });
     const r = q('#' + id + '-res'); if (r) r.classList.remove('on');
+    if (cfg.transport) { E.paintMark(); paintTp(); }
   };
   const btn = x => q(`[data-x="${x}"]`);
-  const busy = on => { for (const x of ['listen', 'along', 'test']) { const b = btn(x); if (b) b.hidden = on; } btn('stop').hidden = !on; const t = q('#' + id + '-tap'); if (t) t.classList.toggle('live', on && E.mode === 'test'); };
+  const busy = on => { E.running = on; for (const x of ['listen', 'along', 'test']) { const b = btn(x); if (b) b.hidden = on; } btn('stop').hidden = !on; const pz = btn('pause'); if (pz) pz.hidden = !(on && E.mode !== 'test'); const t = q('#' + id + '-tap'); if (t) t.classList.toggle('live', on && E.mode === 'test'); };
   const run = async mode => {
     if (!E.sc || !E.sc.evs.length) return;
-    E.mode = mode;
+    E.mode = mode; E.paused = false; paintTp();
     Score.clear(E.sc, ['r-ok', 'r-near', 'r-early', 'r-late', 'r-miss', 'r-wrong']);
     const r = q('#' + id + '-res'); if (r && mode === 'test') r.classList.remove('on');
     const bpb = cfg.bpb ? cfg.bpb() : 2;
@@ -3804,6 +3907,14 @@ function makeEx(root, cfg) {
     const x = b.dataset.x;
     if (x === 'minus') E.setBpm(E.bpm - 2); else if (x === 'plus') E.setBpm(E.bpm + 2);
     else if (x === 'stop') Player.stop();
+    else if (x === 'rewind') E.setStart(1);
+    else if (x === 'pause') { // para e deixa o início no compasso que estava tocando
+      const r = Player.run, ev = r && r.last >= 0 ? r.sc.evs[r.last] : null;
+      Player.stop();
+      if (ev) { cfg.setStart(ev.pn != null ? ev.pn : ev.bar + 1); E.paintMark(); }
+      E.paused = true; paintTp();
+      const l = btn('listen'); if (l && E.mode === 'along') { const a = btn('along'); if (a) a.focus(); } else if (l) l.focus();
+    }
     else run(x);
   });
   q('#' + id + '-rng').oninput = e => E.setBpm(Number(e.target.value));
@@ -3813,6 +3924,7 @@ function makeEx(root, cfg) {
   const tap = q('#' + id + '-tap');
   if (tap) tap.addEventListener('pointerdown', e => { e.preventDefault(); if (!Player.tap(e.timeStamp)) toast('Aperte "Teste de precisão" primeiro.'); });
   E.setBpm(E.bpm);
+  if (cfg.transport) paintTp();
   return E;
 }
 let roTl = new Map();
@@ -4507,7 +4619,7 @@ function voiceAbc(sp, id) { // uma parte só, sem título/andamento impressos (o
   const v = sp.voices.find(x => x.id === id) || sp.voices[0];
   const def = v.def.replace(/\s(?:transpose|octave|middle)\s*=\s*\S+/g, '').replace(/\s(?:name|nm|sname|snm)\s*=\s*("[^"]*"|\S+)/g, '');
   const head = sp.head.filter(l => !/^(T|C|Q|W|w):/.test(l.trim()));
-  return head.filter(l => !/^%%(barnumbers|measurenb)/i.test(l.trim())).join('\n') + '\n%%stretchlast 0.6\n%%measurenb 0\n' + def + '\n' + tidyBars(v.body.join('\n')) + '\n';
+  return head.filter(l => !/^%%(barnumbers|measurenb)/i.test(l.trim())).join('\n') + '\n%%stretchlast 0.6\n' + def + '\n' + tidyBars(v.body.join('\n')) + '\n';
 }
 // junta as páginas: cabeçalho da 1ª, e o corpo de cada voz em ordem
 function mergePages(pages) {
@@ -4640,7 +4752,12 @@ const PT = {
     if (same) { this.cur = same; this.w = null; this.cache = {}; this.show(); toast('Esta música já estava em Minhas partituras.'); return true; }
     const sp = splitAbc(abc);
     const title = String(p.t || (sp.head.find(l => /^T:/.test(l.trim())) || '').trim().slice(2).trim() || 'Sem título').slice(0, 80);
-    let rec = target || null;
+    let rec = target || null, upd = false;
+    if (!rec && p.file) { // a mesma música mandada de novo (correção no Leitor): atualiza, sem duplicar
+      const pg = Array.isArray(p.pages) && p.pages.length === 2 ? p.pages.map(Number) : null;
+      rec = list.find(r => r.fileName === p.file && this.abc(r).trim() && ((pg && r.sel && r.sel.a === pg[0] && r.sel.b === pg[1]) || r.title === title)) || null;
+      upd = !!rec;
+    }
     if (!rec && p.file) { // mesmo PDF já guardado aqui: junta as notas a ele
       const byFile = list.filter(r => r.kind === 'pdf' && r.fileName === p.file);
       rec = byFile.find(r => !this.abc(r).trim()) || null;
@@ -4650,15 +4767,16 @@ const PT = {
     rec.abcManual = abc; rec.abcPages = []; rec.title = title; rec.titled = true;
     if (Array.isArray(p.pages) && p.pages.length === 2) rec.sel = { a: Math.max(1, Number(p.pages[0]) || 1), b: Math.max(1, Number(p.pages[1]) || 1) };
     const q = (sp.head.find(l => /^Q:/.test(l.trim())) || '').match(/=\s*(\d+)/);
-    rec.tempo = clamp(Number(p.tempo) || (q ? Number(q[1]) : 0) || rec.tempo || 80, 40, 200);
+    if (!upd) rec.tempo = clamp(Number(p.tempo) || (q ? Number(q[1]) : 0) || rec.tempo || 80, 40, 200);
     rec.meta = { parts: Array.isArray(p.parts) ? p.parts : [] };
-    rec.parts = []; rec.mixer = {}; rec.practice = null; rec.from = 1;
+    if (!upd) { rec.mixer = {}; rec.practice = null; rec.from = 1; }
+    rec.parts = [];
     this.setParts(rec, sp, rec.meta.parts);
     rec.updated = Date.now();
     try { await IDB.put('scores', rec); } catch (e) { toast('Não consegui guardar neste navegador.'); return false; }
     this.cur = rec; this.w = null; this.cache = {};
     this.show();
-    toast(`"${title}" está pronta para praticar.`, 4200);
+    toast(upd ? `As notas de "${title}" foram atualizadas.` : `"${title}" está pronta para praticar.`, 4200);
     return true;
   },
   show() { if (App.view !== 'partituras') App.go('partituras'); else this.renderOpen(); },
@@ -4730,7 +4848,7 @@ const PT = {
   },
   trim(sc) {
     const from = Math.max(1, Number(this.cur.from) || 1); if (from <= 1) return sc;
-    const i = sc.evs.findIndex(e => (e.mn != null ? e.mn : e.bar) >= from - 1); if (i <= 0) return sc; // número impresso do compasso
+    const i = sc.evs.findIndex(e => (e.pn != null ? e.pn : e.bar + 1) >= from); if (i <= 0) return sc; // número impresso do compasso
     const b0 = sc.evs[i].beat;
     return { ...sc, evs: sc.evs.slice(i).map(e => ({ ...e, beat: e.beat - b0 })), total: sc.total - b0, startBeat: b0 };
   },
@@ -4754,7 +4872,10 @@ const PT = {
       perLine: 4, perLineN: 2,
       trim: sc => { const t = this.trim(sc); this.w.trimmed = t; return t; },
       playOpts: (mode, withMic) => this.playOpts(mode, withMic),
-      onBar: n => { if (!this.cur) return; this.cur.from = n; $('#pt-from').value = n; this.save(); toast(`Agora o treino começa no compasso ${n}. Toque em Teste de precisão para tocar daqui.`, 4500); $('#pt-from').scrollIntoView({ behavior: 'smooth', block: 'center' }); },
+      transport: true,
+      getStart: () => (this.cur && this.cur.from) || 1,
+      setStart: n => { if (!this.cur) return; this.cur.from = n; $('#pt-from').value = n; clearTimeout(this.svF); this.svF = setTimeout(() => this.save(), 400); },
+      onBar: n => { if (!this.cur || !this.w) return; this.w.setStart(n); toast(`Agora começa no compasso ${n}: toque em Ouvir ou em Teste de precisão.`, 4500); $('#pt-ex .paper').scrollIntoView({ behavior: 'smooth', block: 'start' }); },
       onBpm: v => { if (this.cur) { this.cur.tempo = v; clearTimeout(this.svT); this.svT = setTimeout(() => this.save(), 600); } },
       onResult: a => { r.hist = r.hist || []; r.hist.push({ d: todayIso(), bpm: this.w.bpm, part: r.practice, score: a.mic ? a.score : a.pct, pp: a.pitchPct, pct: a.pct, mic: !!a.mic }); while (r.hist.length > 200) r.hist.shift(); this.save(); this.paintHist(); }
     });
@@ -4828,7 +4949,8 @@ $('#pt-cancel').onclick = () => { $('#pt-edit').hidden = true; };
 $('#pt-copy').onclick = async () => { try { await navigator.clipboard.writeText(PT.abc(PT.cur)); toast('Texto ABC copiado.'); } catch (e) { toast('Não consegui copiar.'); } };
 $('#pt-del').onclick = () => PT.remove();
 $('#pt-part').onchange = e => { Player.stop(true); PT.cur.practice = e.target.value; PT.save(); PT.paintMix(); PT.renderPart(); PT.paintHist(); };
-$('#pt-from').onchange = e => { PT.cur.from = Math.max(1, Number(e.target.value) || 1); PT.save(); };
+$('#pt-from').onchange = e => { PT.cur.from = Math.max(1, Number(e.target.value) || 1); PT.save(); if (PT.w) PT.w.refreshStart(); };
+$('#followpill').onclick = () => Follow.resume();
 $('#pt-mix').addEventListener('input', e => {
   const row = e.target.closest('[data-ch]'), k = e.target.dataset.k; if (!row || !k) return;
   const m = PT.cur.mixer[row.dataset.ch];
