@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sax Tenor em 4 Semanas</title>
-<meta name="description" content="Plano de estudo de sax tenor com leitura rítmica, teoria, dedilhado, levadas brasileiras e teste pelo microfone que confere a nota e o tempo. Envie a partitura da banda em PDF para ouvir, tocar junto e treinar.">
+<meta name="description" content="Plano de estudo de sax tenor com leitura rítmica, teoria, dedilhado, levadas brasileiras e teste pelo microfone que confere a nota e o tempo. Traga a partitura da banda, lida de graça pelo Leitor de partituras do Claude, para ouvir, tocar junto e treinar.">
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23111%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%228%22 fill=%22%23e2231a%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -450,6 +450,13 @@ body.mic-on main{padding-bottom:96px}
 #pv-cv{margin-top:10px}
 #pt-title{text-transform:none}
 @media (max-width:600px){.micbar{flex-wrap:nowrap;gap:8px;padding:6px 8px 6px 12px;border-radius:999px;left:8px;right:8px}.micbar .mictune{display:none}.micbar .miclv{width:36px}.micbar .micnote{min-width:0;flex:1}.micbar .micnote small{max-width:110px}.micbar .btn{min-height:32px;padding:0 10px;font-size:13px}}
+/* partituras: adicionar de graça pelo Leitor */
+.ptadd{margin-top:16px;max-width:880px}
+.ptsteps{margin:6px 0 12px;padding-left:22px;display:grid;gap:10px}
+.ptsteps li{padding-left:4px}
+.ptsteps li::marker{font-weight:700;color:var(--red)}
+#pt-paste,#pt-need-paste{min-height:84px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.pthd{margin-top:22px}
 
 </style>
 <script src="lib/abcjs-basic-min.js"></script>
@@ -725,44 +732,36 @@ body.mic-on main{padding-bottom:96px}
   <div id="pt-lib">
     <div class="band" style="padding-bottom:0">
       <h1>partituras</h1>
-      <p class="mut" style="max-width:72ch">Envie a partitura da banda em PDF. O Claude lê as notas de todos os instrumentos; aqui você escolhe a sua parte, o andamento e os instrumentos que quer ouvir, toca junto e faz o teste pelo microfone, que confere a nota e o tempo de cada ataque.</p>
+      <p class="mut" style="max-width:72ch">Traga a partitura da banda para treinar: ouvir, contar junto e fazer o teste pelo microfone, que confere a nota e o tempo de cada ataque. Você escolhe a sua parte, o andamento e os instrumentos que quer ouvir.</p>
     </div>
-    <div class="row" style="margin-top:16px">
-      <label class="btn red" for="pt-file">Enviar partitura (PDF ou ABC)</label><input type="file" id="pt-file" accept="application/pdf,.pdf,.abc,.txt,text/plain" class="sr">
-      <button class="btn" id="pt-key-btn">Chave da API do Claude</button>
-      <span class="mut" id="pt-key-state"></span>
-    </div>
-    <div class="ptdrop" id="pt-drop">ou arraste o arquivo para cá</div>
-    <div class="panel ptkey" id="pt-keyp" hidden>
-      <h3>chave da API do Claude</h3>
-      <p>Para ler o PDF, a página manda cada página como imagem para a API do Claude com a <b>sua</b> chave. Crie uma em <a href="https://console.anthropic.com/settings/keys">console.anthropic.com</a> (Settings › API keys) e coloque alguns dólares de crédito. Custa em torno de US$ 0,10 por página no Sonnet e US$ 0,20 no Opus. A chave fica guardada só neste navegador; não use em computador dos outros.</p>
-      <div class="row">
-        <label class="f">Chave <input type="password" id="pt-key" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
-        <label class="f">Modelo <select id="pt-model"><option value="claude-sonnet-5-5">Claude Sonnet 5.5 (rápido)</option><option value="claude-opus-5-5">Claude Opus 5.5 (mais preciso)</option></select></label>
-      </div>
-      <div class="row" style="margin-top:8px"><button class="btn red" id="pt-key-save">Salvar</button><button class="btn" id="pt-key-test">Testar a chave</button><button class="btn sm" id="pt-key-del">Apagar a chave</button></div>
-      <p id="pt-key-msg" aria-live="polite"></p>
-      <p class="mut" style="font-size:14px">Sem chave? Mande o PDF para o Claude no chat, peça a partitura em formato ABC (com uma voz V: por instrumento) e envie o arquivo .abc aqui.</p>
+    <div class="panel ptadd">
+      <h3>adicionar uma música, de graça</h3>
+      <ol class="ptsteps">
+        <li><b>Abra o Leitor de partituras no Claude</b> e envie o PDF ou fotos da partitura. Marque as páginas da música e toque em Ler as notas. A leitura usa o seu plano do Claude, sem cobrança à parte.<div class="row" style="margin-top:8px"><a class="btn red" data-leitor target="_blank" rel="noopener">Abrir o Leitor de partituras</a></div></li>
+        <li><b>No fim, toque em "Abrir no meu site"</b> e a música aparece aqui sozinha. Ou toque em "Copiar o texto" e cole aqui:</li>
+      </ol>
+      <textarea id="pt-paste" rows="3" spellcheck="false" aria-label="Colar as notas" placeholder="Cole aqui o texto copiado no Leitor"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn pri" id="pt-paste-ok">Colar as notas</button><label class="btn sm" for="pt-file">Abrir arquivo .abc</label><input type="file" id="pt-file" accept=".abc,.txt,text/plain" class="sr"></div>
     </div>
     <h3 style="margin-top:24px">minhas partituras</h3>
     <div id="pt-list" class="ptlist"></div>
   </div>
   <div id="pt-open" hidden>
     <div class="pthead"><button class="btn sm" id="pt-back">‹ Minhas partituras</button><div><h1 id="pt-title"></h1><p class="mut" id="pt-meta"></p></div></div>
-    <div class="ptread panel" id="pt-read" hidden>
-      <h3>leitura do PDF</h3>
-      <div class="row">
-        <label class="f">Nome da música <input type="text" id="pt-name" maxlength="80"></label>
-        <label class="f">Páginas da música: de <input type="number" id="pt-ra" min="1" value="1" inputmode="numeric" class="pgin"></label>
-        <label class="f">até <input type="number" id="pt-rb" min="1" value="1" inputmode="numeric" class="pgin"></label>
-        <span class="mut">de <span id="pt-rn"></span></span>
-      </div>
-      <p id="pt-readmsg"></p>
-      <div class="pages" id="pt-pages" aria-label="Páginas (toque para ler de novo uma página)"></div>
-      <div class="row" style="margin-top:10px"><button class="btn red" id="pt-go">Ler a partitura</button><button class="btn" id="pt-stop" hidden>Parar a leitura</button><button class="btn sm" id="pt-another">Criar outra música deste PDF</button></div>
-      <p class="mut" id="pt-prog" aria-live="polite"></p>
+    <div class="panel ptadd" id="pt-need" hidden>
+      <h3>falta ler as notas desta música</h3>
+      <p>Para praticar, o site precisa das notas. A leitura é de graça, no Leitor de partituras do Claude:</p>
+      <ol class="ptsteps">
+        <li>Abra o Leitor e envie o mesmo arquivo<span id="pt-need-file"></span>.<div class="row" style="margin-top:8px"><a class="btn red" data-leitor target="_blank" rel="noopener">Abrir o Leitor de partituras</a></div></li>
+        <li>Marque as páginas da música e toque em Ler as notas.</li>
+        <li>Toque em "Abrir no meu site" (a música vem para cá sozinha) ou copie o texto e cole aqui:</li>
+      </ol>
+      <textarea id="pt-need-paste" rows="3" spellcheck="false" aria-label="Colar as notas desta música" placeholder="Cole aqui o texto copiado no Leitor"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn pri" id="pt-need-ok">Usar estas notas</button></div>
     </div>
     <div id="pt-play" hidden>
+      <h2 class="pthd">praticar</h2>
+      <p class="mut" style="max-width:78ch;margin-top:6px"><b>Ouvir</b> toca a música no andamento escolhido. <b>Contar junto</b> passa a partitura com o metrônomo. <b>Teste de precisão</b> dá a nota no fim; com <b>Testar com microfone</b> ligado, a página ouve o sax e confere a nota e o tempo de cada ataque.</p>
       <div class="row ptbar">
         <label class="f">Sua parte <select id="pt-part"></select></label>
         <label class="f">Começar no compasso <input type="number" id="pt-from" min="1" value="1" inputmode="numeric"></label>
@@ -774,16 +773,14 @@ body.mic-on main{padding-bottom:96px}
       <h3 style="margin-top:22px">seus testes nesta parte</h3>
       <div id="pt-hist"></div>
     </div>
-    <div class="row" style="margin-top:22px"><button class="btn" id="pt-pdfb">Ver o PDF</button><button class="btn" id="pt-editb">Editar o texto (ABC)</button><button class="btn" id="pt-copy">Copiar o texto ABC</button><button class="btn sm" id="pt-del">Apagar</button></div>
-    <div id="pt-edit" hidden><p class="mut" style="font-size:14px">Corrija notas erradas da leitura aqui. Cada instrumento começa numa linha "V:" e cada compasso termina em "|".</p><textarea id="pt-abc" rows="16" spellcheck="false"></textarea><div class="row"><button class="btn red" id="pt-apply">Aplicar</button><button class="btn" id="pt-cancel">Cancelar</button></div></div>
+    <div class="row" style="margin-top:22px"><button class="btn" id="pt-pdfb">Ver o PDF</button><button class="btn" id="pt-editb">Corrigir notas (texto ABC)</button><button class="btn" id="pt-copy">Copiar o texto ABC</button><button class="btn sm" id="pt-del">Apagar</button></div>
+    <div id="pt-edit" hidden><p class="mut" style="font-size:14px">Corrija notas erradas da leitura aqui. Cada instrumento começa numa linha "V:" e cada compasso termina em "|". Para ler de novo uma página, use o Leitor.</p><textarea id="pt-abc" rows="16" spellcheck="false"></textarea><div class="row"><button class="btn red" id="pt-apply">Aplicar</button><button class="btn" id="pt-cancel">Cancelar</button></div></div>
     <div id="pt-pdfv" class="pdfv" hidden>
       <div class="pvbar">
         <button class="btn sm" id="pv-prev" aria-label="Página anterior">‹</button>
         <label class="f">Página <input type="number" id="pv-k" min="1" value="1" inputmode="numeric" class="pgin"></label><span class="mut">de <span id="pv-n"></span></span>
         <button class="btn sm" id="pv-next" aria-label="Próxima página">›</button>
         <span class="chip" id="pv-in"></span>
-        <span class="sp"></span>
-        <button class="btn sm" id="pv-a">Começar aqui</button><button class="btn sm" id="pv-b">Terminar aqui</button><button class="btn sm" id="pv-only">Só esta página</button>
       </div>
       <div id="pv-cv"></div>
     </div>
@@ -4369,7 +4366,8 @@ $('#m-list').addEventListener('click', e => {
 });
 
 
-/* ================= PARTITURAS (PDF → notas, canais, teste com microfone) ================= */
+/* ================= PARTITURAS (notas lidas no Leitor do Claude, canais, teste com microfone) ================= */
+const LEITOR_URL = 'https://claude.ai/artifact/NSNdS9RafC6gSgZmuCj57B';
 /* ---------- armazenamento no navegador (IndexedDB) ---------- */
 const IDB = {
   db: null,
@@ -4462,75 +4460,20 @@ function guessPart(name, clef) {
   return { family: 'sax', transpose: -14 };
 }
 
-/* ---------- leitura do PDF pelo Claude (API, chave do usuário) ---------- */
-const KKEY = 'saxTenor4s.apikey', KMOD = 'saxTenor4s.model';
-const Reader = {
-  key() { try { return localStorage.getItem(KKEY) || ''; } catch (e) { return ''; } },
-  model() { try { return localStorage.getItem(KMOD) || 'claude-sonnet-5-5'; } catch (e) { return 'claude-sonnet-5-5'; } },
-  apiErr(st, txt) {
-    let m = ''; try { const j = JSON.parse(txt); m = (j.error && j.error.message) || ''; } catch (e) { m = txt.slice(0, 200); }
-    if (st === 401) return 'A chave da API não foi aceita. Confira se copiou a chave inteira (começa com sk-ant-).';
-    if (st === 403) return 'A chave não tem permissão para este modelo. ' + m;
-    if (st === 429) return 'Limite de uso da API atingido. Espere um minuto e tente de novo.';
-    if (st === 529 || st === 503) return 'O Claude está sobrecarregado agora. Tente de novo em instantes.';
-    if (/credit balance/i.test(m)) return 'A conta da API está sem créditos. Adicione créditos no console da Anthropic.';
-    return `Erro da API (${st}): ${m}`;
-  },
-  async call(content, o = {}) {
-    const key = this.key(); if (!key) throw new Error('Falta a chave da API do Claude.');
-    let res;
-    try {
-      res = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST', signal: o.signal,
-        headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json', 'anthropic-dangerous-direct-browser-access': 'true' },
-        body: JSON.stringify({ model: o.model || this.model(), max_tokens: o.max || 32000, stream: true, messages: [{ role: 'user', content }] })
-      });
-    } catch (e) { if (e.name === 'AbortError') throw e; throw new Error('Sem conexão com a API do Claude. Confira a internet.'); }
-    if (!res.ok) throw new Error(this.apiErr(res.status, await res.text()));
-    const rd = res.body.getReader(), dec = new TextDecoder();
-    let buf = '', text = '', stop = '';
-    for (;;) {
-      const { value, done } = await rd.read(); if (done) break;
-      buf += dec.decode(value, { stream: true });
-      let i;
-      while ((i = buf.indexOf('\n\n')) >= 0) {
-        const chunk = buf.slice(0, i); buf = buf.slice(i + 2);
-        const data = chunk.split('\n').filter(l => l.startsWith('data:')).map(l => l.slice(5).trim()).join('');
-        if (!data) continue;
-        let ev; try { ev = JSON.parse(data); } catch (e) { continue; }
-        if (ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta') { text += ev.delta.text; if (o.onText) o.onText(text); }
-        else if (ev.type === 'message_delta' && ev.delta && ev.delta.stop_reason) stop = ev.delta.stop_reason;
-        else if (ev.type === 'error') throw new Error((ev.error && ev.error.message) || 'Erro da API durante a leitura.');
-      }
-    }
-    return { text, truncated: stop === 'max_tokens' };
-  },
-  prompt(k, n, prevParts) {
-    const cont = k > 1 && prevParts && prevParts.length
-      ? `\nThis is page ${k} of ${n}. Earlier pages used these voices (keep EXACTLY the same ids, names and order): ${prevParts.map(p => `V:${p.v} name="${p.name}"`).join(', ')}. If one of these instruments is not printed on this page, still write its voice with whole-bar rests (Z) for every bar of this page, so all voices stay aligned. If a new instrument appears, add it with the next free id.`
-      : n > 1 ? `\nThis is page 1 of ${n}.` : '';
-    return `You are an expert music engraver. Transcribe the sheet music on this page image into ABC notation (ABC 2.1, as read by the abcjs library).${cont}
-Rules:
-- Transcribe exactly what is written for each staff, at WRITTEN pitch: do not transpose, keep each part's written key signature and clef.
-- One ABC voice per instrument staff, numbered V:1, V:2… from top to bottom. Its definition line is: V:1 name="<instrument as printed>" clef=treble (or clef=bass, clef=alto, clef=perc).
-- Header: X:1, T:<title>, C:<composer> (if printed), M:<time signature>, L:1/8, Q:1/4=<bpm> only if a metronome mark is printed, K:<key signature as written in the first voice>. If another voice has a different written key, start its music with an inline field like [K:D].
-- After the header, write each voice as a line "V:1" followed by its music (keep the printed system breaks as line breaks), then "V:2", and so on. Every voice must have the same number of bars on this page.
-- Check durations: every bar must add up exactly to the time signature (pickup bars excepted). Use rests (z), whole-bar rests (Z) and multi-bar rests (Z4).
-- Keep ties (-), slurs ( ), triplets (3, accidentals, grace notes {}, repeat signs |: :|, endings [1 [2, double bars ||, final bar |]. Chord symbols may be kept as "G7". Write D.C., D.S., Fine and Coda as text annotations like "^D.S. al Coda" (do not expand jumps).
-- Never use %%MIDI, transpose= or octave= .
-- If a spot is hard to read, make your best guess and keep the bar durations correct.
-Answer with exactly two blocks and nothing else:
-1) a \`\`\`json block: {"title": "...", "parts": [{"v": "1", "name": "...", "family": "sax|trompete|trombone|tuba|clarinete|flauta|piano|violao|baixo|voz|perc|outro", "transpose": <semitones from written to concert pitch: Bb tenor sax -14, Eb alto sax -9, Eb baritone sax -21, Bb trumpet or clarinet -2, F horn -7, concert-pitch parts 0, guitar -12>}], "bars": <bars on this page>}
-2) a \`\`\`abc block with the ABC.`;
-  },
-  parse(text) {
-    const js = (text.match(/```json\s*([\s\S]*?)```/) || [])[1];
-    let abc = (text.match(/```abc\s*([\s\S]*?)```/) || [])[1];
-    if (!abc) { const m = text.match(/(X:\s*\d[\s\S]*)$/); if (m) abc = m[1].replace(/```\s*$/, ''); }
-    let meta = null; try { meta = js ? JSON.parse(js) : null; } catch (e) { meta = null; }
-    return { meta, abc: abc ? abc.trim() + '\n' : '' };
-  }
-};
+/* ---------- o link do Leitor: #pt=<dados comprimidos> ---------- */
+async function unpack(code) {
+  const k = code[0];
+  let b = code.slice(1).replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '=';
+  let bytes;
+  try { const bin = atob(b); bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); }
+  catch (e) { throw new Error('O link da partitura veio incompleto. No Leitor, use Copiar o texto e cole aqui.'); }
+  if (k === 'z') {
+    if (typeof DecompressionStream === 'undefined') throw new Error('Este navegador não abre o link do Leitor. Use Copiar o texto no Leitor e cole aqui.');
+    try { bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); }
+    catch (e) { throw new Error('O link da partitura veio incompleto. No Leitor, use Copiar o texto e cole aqui.'); }
+  } else if (k !== 'j') throw new Error('Não reconheci este link de partitura.');
+  try { return JSON.parse(new TextDecoder().decode(bytes)); } catch (e) { throw new Error('O link da partitura veio incompleto. No Leitor, use Copiar o texto e cole aqui.'); }
+}
 
 /* ---------- PDF (pdf.js, carregado só quando precisa) ---------- */
 const PDF = {
@@ -4542,7 +4485,12 @@ const PDF = {
     L.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js';
     this.lib = L; return L;
   },
-  async doc(buf) { const L = await this.load(); return L.getDocument({ data: new Uint8Array(buf.slice ? buf.slice(0) : buf) }).promise; },
+  async doc(buf) {
+    const L = await this.load();
+    if (!buf || !buf.byteLength) throw new Error('O PDF não está mais guardado neste navegador.');
+    try { return await L.getDocument({ data: new Uint8Array(buf.slice ? buf.slice(0) : buf) }).promise; }
+    catch (e) { throw new Error(e && e.name === 'PasswordException' ? 'Este PDF tem senha: abra no Preview, exporte sem senha e envie de novo.' : `Não consegui abrir este PDF neste navegador (${(e && e.message) || 'erro desconhecido'}).`); }
+  },
   async canvas(doc, k, longEdge) {
     const page = await doc.getPage(k);
     const v1 = page.getViewport({ scale: 1 });
@@ -4557,50 +4505,77 @@ const PDF = {
 
 /* ---------- a aba ---------- */
 const PT = {
-  list: [], cur: null, file: null, w: null, sp: null, chan: {}, abort: null, busy: false,
+  list: [], cur: null, file: null, w: null, sp: null, chan: {}, cache: {},
   async render() {
+    for (const el of $$('[data-leitor]')) el.href = LEITOR_URL;
     if (this.cur) return this.renderOpen();
     $('#pt-open').hidden = true; $('#pt-lib').hidden = false;
-    this.paintKey();
     try { this.list = (await IDB.all('scores')).sort((a, b) => b.updated - a.updated); }
     catch (e) { $('#pt-list').innerHTML = `<p class="mic-why">${esc(e.message)}</p>`; return; }
     $('#pt-list').innerHTML = this.list.length ? this.list.map(s => {
       const n = s.parts ? s.parts.length : 0, last = s.hist && s.hist.length ? s.hist[s.hist.length - 1] : null;
-      const st = s.kind === 'pdf' && !s.abcManual && !this.abc(s).trim() ? 'ainda não lida' : `${n} ${n === 1 ? 'parte' : 'partes'}`;
-      const sl = this.sel(s), pg = s.pages ? (s.pages === 1 ? ' · 1 página' : sl.a === 1 && sl.b === s.pages ? ` · ${s.pages} páginas` : sl.b > sl.a ? ` · páginas ${sl.a}–${sl.b} de ${s.pages}` : ` · página ${sl.a} de ${s.pages}`) : '';
-      return `<button class="ptcard" data-pt="${esc(s.id)}"><b>${esc(s.title || s.fileName || 'Sem título')}</b><span>${esc(st)}${esc(pg)}</span><small>${last ? `último teste: ${last.score}` : 'sem testes ainda'}</small></button>`;
-    }).join('') : '<p class="mut">Nenhuma partitura ainda. Envie um PDF da banda (ou um arquivo ABC).</p>';
+      const st = !this.abc(s).trim() ? 'ainda sem as notas' : `${n} ${n === 1 ? 'parte' : 'partes'}`;
+      return `<button class="ptcard" data-pt="${esc(s.id)}"><b>${esc(s.title || s.fileName || 'Sem título')}</b><span>${esc(st)}</span><small>${last ? `último teste: ${last.score}` : 'sem testes ainda'}</small></button>`;
+    }).join('') : '<p class="mut">Nenhuma partitura ainda. Use o Leitor de partituras para trazer a primeira.</p>';
   },
-  paintKey() {
-    const k = Reader.key();
-    $('#pt-key-state').textContent = k ? `Leitura de PDF pronta (${Reader.model().includes('opus') ? 'Opus 5.5' : 'Sonnet 5.5'})` : 'Para ler PDF, cadastre a chave da API do Claude.';
-    $('#pt-key').value = k ? '••••••••' + k.slice(-4) : '';
-    $('#pt-model').value = Reader.model();
+  blank(o = {}) {
+    const id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    return { id, fileId: o.fileId || id, title: '', fileName: o.fileName || '', kind: o.kind || 'abc', created: Date.now(), updated: Date.now(), pages: o.pages || 0, sel: { a: 1, b: 1 }, abcPages: [], abcManual: null, parts: [], mixer: {}, practice: null, tempo: 80, from: 1, hist: [] };
   },
+  // arquivo .abc
   async add(file) {
     if (!file) return;
-    const isPdf = /pdf$/i.test(file.type) || /\.pdf$/i.test(file.name);
-    const isAbc = /\.(abc|txt)$/i.test(file.name) || /text\/plain/.test(file.type);
-    if (!isPdf && !isAbc) { toast('Envie um PDF ou um arquivo ABC (.abc).'); return; }
-    if (file.size > 40 * 1024 * 1024) { toast('Arquivo grande demais (máximo 40 MB).'); return; }
-    const id = 'p' + Date.now().toString(36);
+    if (/pdf$/i.test(file.type) || /\.pdf$/i.test(file.name)) { toast('Para ler um PDF, use o Leitor de partituras no Claude: é de graça.'); return; }
+    if (file.size > 2 * 1024 * 1024) { toast('Arquivo grande demais para ser uma partitura em texto.'); return; }
+    let t = ''; try { t = await file.text(); } catch (e) { toast('Não consegui ler o arquivo.'); return; }
     const base = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
-    const rec = { id, fileId: id, title: base, fileName: file.name, kind: isPdf ? 'pdf' : 'abc', created: Date.now(), updated: Date.now(), pages: 0, sel: { a: 1, b: 1 }, abcPages: [], abcManual: null, parts: [], mixer: {}, practice: null, tempo: 80, from: 1, hist: [] };
-    try {
-      if (isPdf) {
-        const buf = await file.arrayBuffer();
-        try { const doc = await PDF.doc(buf); rec.pages = doc.numPages; rec.sel = { a: 1, b: rec.pages <= 8 ? rec.pages : 1 }; } catch (e) { toast(e.message); }
-        await IDB.put('files', { id, buf });
-      } else {
-        rec.abcManual = await file.text();
-        const sp = splitAbc(rec.abcManual); rec.title = ((sp.head.find(l => /^T:/.test(l)) || '').slice(2).trim()) || base;
-        const q = (sp.head.find(l => /^Q:/.test(l)) || '').match(/=\s*(\d+)/); if (q) rec.tempo = clamp(Number(q[1]), 40, 200);
-        this.setParts(rec, sp, null);
-      }
-      await IDB.put('scores', rec);
-    } catch (e) { toast(e.message || 'Não consegui guardar o arquivo neste navegador.'); return; }
-    this.cur = rec; this.render();
+    return this.importText(t, null, base);
   },
+  // texto colado: o que o Leitor copia (%abc… com % sax-meta), um ABC qualquer ou o link do Leitor
+  async importText(raw, target, fallbackTitle) {
+    const t = String(raw || '').trim();
+    if (!t) { toast('Cole o texto copiado no Leitor.'); return false; }
+    const lk = t.match(/#pt=([A-Za-z0-9_-]+)/);
+    if (lk) { try { return await this.importPayload(await unpack(lk[1]), target); } catch (e) { toast(e.message); return false; } }
+    if (!/(^|\n)\s*K:/.test(t)) { toast('Não encontrei as notas nesse texto: ele precisa ter a linha K: (tom).'); return false; }
+    let meta = {};
+    const mm = t.match(/^%\s*sax-meta:\s*(\{.*\})\s*$/m);
+    if (mm) try { meta = JSON.parse(mm[1]) || {}; } catch (e) { meta = {}; }
+    const abc = t.replace(/^%\s*sax-meta:.*$/m, '').replace(/^%abc[^\n]*\n?/, '').replace(/^%\s*Lido pelo Leitor[^\n]*\n?/m, '').trim() + '\n';
+    if (!meta.t && fallbackTitle) meta.t = fallbackTitle;
+    return this.importPayload({ ...meta, abc }, target);
+  },
+  async importPayload(p, target) {
+    const abc = String((p && p.abc) || '');
+    if (!/(^|\n)\s*K:/.test(abc)) { toast('Não encontrei as notas nesse texto.'); return false; }
+    let list = [];
+    try { list = await IDB.all('scores'); } catch (e) { toast(e.message || 'Este navegador não guarda partituras.'); return false; }
+    const same = !target && list.find(r => r.abcManual && r.abcManual.trim() === abc.trim());
+    if (same) { this.cur = same; this.w = null; this.cache = {}; this.show(); toast('Esta música já estava em Minhas partituras.'); return true; }
+    const sp = splitAbc(abc);
+    const title = String(p.t || (sp.head.find(l => /^T:/.test(l.trim())) || '').trim().slice(2).trim() || 'Sem título').slice(0, 80);
+    let rec = target || null;
+    if (!rec && p.file) { // mesmo PDF já guardado aqui: junta as notas a ele
+      const byFile = list.filter(r => r.kind === 'pdf' && r.fileName === p.file);
+      rec = byFile.find(r => !this.abc(r).trim()) || null;
+      if (!rec && byFile.length) { const f = byFile[0]; rec = this.blank({ kind: 'pdf', fileId: f.fileId || f.id, fileName: f.fileName, pages: f.pages }); }
+    }
+    if (!rec) rec = this.blank({ kind: 'abc', fileName: p.file || '' });
+    rec.abcManual = abc; rec.abcPages = []; rec.title = title; rec.titled = true;
+    if (Array.isArray(p.pages) && p.pages.length === 2) rec.sel = { a: Math.max(1, Number(p.pages[0]) || 1), b: Math.max(1, Number(p.pages[1]) || 1) };
+    const q = (sp.head.find(l => /^Q:/.test(l.trim())) || '').match(/=\s*(\d+)/);
+    rec.tempo = clamp(Number(p.tempo) || (q ? Number(q[1]) : 0) || rec.tempo || 80, 40, 200);
+    rec.meta = { parts: Array.isArray(p.parts) ? p.parts : [] };
+    rec.parts = []; rec.mixer = {}; rec.practice = null; rec.from = 1;
+    this.setParts(rec, sp, rec.meta.parts);
+    rec.updated = Date.now();
+    try { await IDB.put('scores', rec); } catch (e) { toast('Não consegui guardar neste navegador.'); return false; }
+    this.cur = rec; this.w = null; this.cache = {};
+    this.show();
+    toast(`"${title}" está pronta para praticar.`, 4200);
+    return true;
+  },
+  show() { if (App.view !== 'partituras') App.go('partituras'); else this.renderOpen(); },
   setParts(rec, sp, metaParts) {
     const old = rec.mixer || {};
     rec.parts = sp.voices.map(v => {
@@ -4616,26 +4591,31 @@ const PT = {
       rec.practice = ten ? ten.id : null;
     }
   },
-  sel(rec) { const n = rec.pages || 1, s = rec.sel || { a: 1, b: n }; const a = clamp(Math.round(s.a) || 1, 1, n), b = clamp(Math.round(s.b) || a, a, n); return { a, b }; },
+  sel(rec) { const n = rec.pages || 9999, s = rec.sel || { a: 1, b: 1 }; const a = clamp(Math.round(s.a) || 1, 1, n), b = clamp(Math.round(s.b) || a, a, n); return { a, b }; },
   abc(rec) { if (rec.abcManual) return rec.abcManual; const { a, b } = this.sel(rec); return mergePages((rec.abcPages || []).slice(a - 1, b)); },
-  async open(id) { const r = await IDB.get('scores', id); if (!r) { toast('Partitura não encontrada.'); return; } this.cur = r; this.w = null; this.renderOpen(); },
+  async open(id) { const r = await IDB.get('scores', id); if (!r) { toast('Partitura não encontrada.'); return; } this.cur = r; this.w = null; this.cache = {}; this.renderOpen(); window.scrollTo(0, 0); },
   async save() { const r = this.cur; if (!r) return; r.updated = Date.now(); try { await IDB.put('scores', r); } catch (e) { toast('Não consegui salvar neste navegador.'); } },
-  close() { Player.stop(true); this.stopRead(); this.cur = null; this.w = null; $('#pt-pdfv').hidden = true; $('#pt-pdfb').textContent = 'Ver o PDF'; this.render(); window.scrollTo(0, 0); },
+  close() { Player.stop(true); this.cur = null; this.w = null; $('#pt-pdfv').hidden = true; $('#pt-pdfb').textContent = 'Ver o PDF'; this.render(); window.scrollTo(0, 0); },
   renderOpen() {
     const r = this.cur;
+    for (const el of $$('[data-leitor]')) el.href = LEITOR_URL;
     $('#pt-lib').hidden = true; $('#pt-open').hidden = false;
     $('#pt-title').textContent = r.title || r.fileName || 'Sem título';
-    $('#pt-name').value = r.title || '';
-    const txt = this.abc(r);
-    const read = r.kind === 'pdf';
-    $('#pt-read').hidden = !read;
-    if (read) this.paintRead();
-    if (!txt.trim()) { $('#pt-play').hidden = true; $('#pt-meta').textContent = r.kind === 'pdf' ? `PDF com ${r.pages} ${r.pages === 1 ? 'página' : 'páginas'}: marque as páginas da música e peça a leitura` : ''; if (r.kind === 'pdf' && r.pages > 8 && $('#pt-pdfv').hidden) this.showPdf(); return; }
-    $('#pt-play').hidden = false;
+    const txt = this.abc(r), isPdf = r.kind === 'pdf';
+    $('#pt-pdfb').hidden = !isPdf;
+    if (!txt.trim()) {
+      Player.stop(true);
+      $('#pt-play').hidden = true; $('#pt-need').hidden = false; $('#pt-edit').hidden = true;
+      $('#pt-editb').hidden = true; $('#pt-copy').hidden = true;
+      $('#pt-need-file').textContent = r.fileName ? ` ("${r.fileName}")` : '';
+      $('#pt-meta').textContent = isPdf ? 'PDF guardado neste navegador, ainda sem as notas' : 'Ainda sem as notas';
+      return;
+    }
+    $('#pt-need').hidden = true; $('#pt-play').hidden = false; $('#pt-editb').hidden = false; $('#pt-copy').hidden = false;
     this.sp = splitAbc(txt);
     if (!r.parts.length || r.parts.length !== this.sp.voices.length) this.setParts(r, this.sp, r.meta && r.meta.parts);
     const sl = this.sel(r);
-    $('#pt-meta').textContent = `${r.parts.length} ${r.parts.length === 1 ? 'parte' : 'partes'}${r.pages ? ` · ${sl.b > sl.a ? `páginas ${sl.a}–${sl.b}` : `página ${sl.a}`} do PDF` : ''}`;
+    $('#pt-meta').textContent = `${r.parts.length} ${r.parts.length === 1 ? 'parte' : 'partes'}${r.sel && (isPdf || r.fileName) ? ` · ${sl.b > sl.a ? `páginas ${sl.a}–${sl.b}` : `página ${sl.a}`}${r.fileName ? ' de ' + r.fileName : ''}` : ''}`;
     $('#pt-part').innerHTML = r.parts.map(p => `<option value="${esc(p.id)}"${p.id === r.practice ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
     $('#pt-from').value = r.from || 1;
     this.paintMix();
@@ -4696,68 +4676,24 @@ const PT = {
     const bars = r.parts.map(p => { const sc = this.evsOf(p.id); return sc.evs.length ? sc.evs[sc.evs.length - 1].bar + 1 : 0; });
     const mx = Math.max(...bars), odd = r.parts.filter((p, i) => bars[i] && bars[i] !== mx);
     $('#pt-warn').hidden = !odd.length;
-    $('#pt-warn').textContent = odd.length ? `Atenção: ${odd.map(p => p.name).join(', ')} ${odd.length === 1 ? 'tem' : 'têm'} menos compassos que as outras partes (${mx}). A leitura pode ter pulado algo: compare com o PDF e use "Ler de novo" na página com problema.` : '';
+    $('#pt-warn').textContent = odd.length ? `Atenção: ${odd.map(p => p.name).join(', ')} ${odd.length === 1 ? 'tem' : 'têm'} menos compassos que as outras partes (${mx}). A leitura pode ter pulado algo: compare com a partitura e, no Leitor, leia de novo a página com problema.` : '';
   },
   paintHist() {
     const r = this.cur, h = (r.hist || []).filter(x => x.part === r.practice);
     $('#pt-hist').innerHTML = h.length ? `<div class="hist">${h.slice(-24).map(x => `<i class="${x.score >= 85 ? 'good' : ''}" style="height:${clamp(x.score, 6, 100)}%" title="${esc(x.d)} · ♩=${x.bpm} · nota ${x.score}"></i>`).join('')}</div><p class="mut" style="font-size:14px">${h.length} ${h.length === 1 ? 'teste' : 'testes'} nesta parte · último: nota ${h[h.length - 1].score} a ♩=${h[h.length - 1].bpm}.</p>` : '<p class="mut">Nenhum teste nesta parte ainda.</p>';
   },
-  /* ----- leitura página a página ----- */
-  paintRead() {
-    const r = this.cur, n = r.pages || 0, { a, b } = this.sel(r), cnt = b - a + 1;
-    const pages = []; for (let k = a; k <= b; k++) pages.push(k);
-    const done = pages.filter(k => r.abcPages[k - 1]).length;
-    $('#pt-ra').max = n; $('#pt-rb').max = n; $('#pt-ra').value = a; $('#pt-rb').value = b; $('#pt-rn').textContent = n;
-    $('#pt-pages').innerHTML = cnt <= 40 ? pages.map(k => `<button class="pg${r.abcPages[k - 1] ? ' ok' : ''}${this.reading === k - 1 ? ' now' : ''}" data-pg="${k - 1}" title="Página ${k}">${k}</button>`).join('') : '';
-    const usd = Reader.model().includes('opus') ? 0.2 : 0.1;
-    $('#pt-readmsg').textContent = r.abcManual ? 'Você editou o texto à mão: ler de novo substitui a sua edição.' : done === cnt ? `${cnt === 1 ? 'A página foi lida' : `As ${cnt} páginas foram lidas`}. Toque num número para ler de novo só aquela página.` : `${done ? `${done} de ${cnt} lidas. ` : ''}Ler ${cnt === 1 ? 'esta página' : `estas ${cnt} páginas`} custa em torno de US$ ${(cnt * usd).toFixed(2).replace('.', ',')} na sua conta da API.`;
-    $('#pt-go').textContent = done === cnt ? (cnt === 1 ? 'Ler de novo' : 'Ler de novo (todas)') : cnt === 1 ? 'Ler esta página' : `Ler as páginas ${a} a ${b}`;
-    $('#pt-go').hidden = this.busy; $('#pt-stop').hidden = !this.busy;
-  },
-  setSel(a, b) { const r = this.cur; r.sel = { a, b }; r.sel = this.sel(r); r.parts = []; this.cache = {}; this.save(); this.renderOpen(); if (this.pv) this.page(this.pv.k); },
-  async read(only) {
-    const r = this.cur; if (!r || r.kind !== 'pdf' || this.busy) return;
-    if (!Reader.key()) { $('#pt-keyp').hidden = false; $('#pt-keyp').scrollIntoView({ behavior: 'smooth', block: 'center' }); toast('Cadastre a chave da API do Claude para ler o PDF.'); return; }
-    const f = await IDB.get('files', r.fileId || r.id); if (!f) { toast('O PDF não está mais guardado neste navegador.'); return; }
-    this.busy = true; this.abort = new AbortController();
-    let doc;
-    try { doc = await PDF.doc(f.buf); } catch (e) { this.busy = false; toast(e.message); return; }
-    r.pages = doc.numPages; r.abcPages = r.abcPages || []; r.meta = r.meta || {};
-    const sl = this.sel(r), todo = [];
-    if (only != null) todo.push(only); else for (let k = sl.a - 1; k < sl.b; k++) todo.push(k);
-    if (only == null) { for (const k of todo) r.abcPages[k] = null; r.abcManual = null; }
-    try {
-      for (const k of todo) {
-        this.reading = k; this.paintRead();
-        const pos = k - sl.a + 2, tot = sl.b - sl.a + 1;
-        $('#pt-prog').textContent = `Página ${k + 1} (${pos} de ${tot}): preparando a imagem…`;
-        const cv = await PDF.canvas(doc, k + 1, 2000);
-        const b64 = cv.toDataURL('image/png').split(',')[1];
-        const first = k === sl.a - 1, prev = first ? null : (r.meta.parts || []);
-        const content = [{ type: 'image', source: { type: 'base64', media_type: 'image/png', data: b64 } }, { type: 'text', text: Reader.prompt(Math.max(1, pos), Math.max(tot, pos), prev) }];
-        const t0 = Date.now();
-        const out = await Reader.call(content, { signal: this.abort.signal, onText: t => { $('#pt-prog').textContent = `Página ${k + 1} (${pos} de ${tot}): escrevendo as notas… (${t.length} caracteres, ${Math.round((Date.now() - t0) / 1000)} s)`; } });
-        const p = Reader.parse(out.text);
-        if (!p.abc) throw new Error(`Não veio partitura na resposta da página ${k + 1}. Tente "Ler de novo" nesta página.`);
-        r.abcPages[k] = p.abc;
-        if (p.meta) { if (first || !r.meta.parts) r.meta.parts = p.meta.parts || []; else for (const q of (p.meta.parts || [])) if (!r.meta.parts.find(x => String(x.v) === String(q.v))) r.meta.parts.push(q); if (first && p.meta.title && (!r.titled)) r.title = p.meta.title; }
-        if (out.truncated) toast(`A página ${k + 1} ficou longa demais e foi cortada. Confira o fim dela.`);
-        const sp = splitAbc(this.abc(r)); this.setParts(r, sp, r.meta.parts);
-        const q = (sp.head.find(l => /^Q:/.test(l)) || '').match(/=\s*(\d+)/); if (q && first) r.tempo = clamp(Number(q[1]), 40, 200);
-        await this.save();
-      }
-      $('#pt-prog').textContent = 'Pronto! Confira a leitura com o PDF antes de treinar.';
-    } catch (e) { $('#pt-prog').textContent = e.name === 'AbortError' ? 'Leitura interrompida.' : e.message; }
-    finally { this.busy = false; this.reading = null; this.cache = {}; this.renderOpen(); }
-  },
-  stopRead() { if (this.abort) try { this.abort.abort(); } catch (e) { } },
   async showPdf(force) {
     const box = $('#pt-pdfv'), r = this.cur;
     if (!box.hidden && !force) { box.hidden = true; $('#pt-pdfb').textContent = 'Ver o PDF'; return; }
     box.hidden = false; $('#pt-pdfb').textContent = 'Esconder o PDF';
     if (!this.pv || this.pv.id !== r.fileId) {
       $('#pv-cv').innerHTML = '<p class="mut">Abrindo o PDF…</p>';
-      try { const f = await IDB.get('files', r.fileId || r.id); this.pv = { id: r.fileId, doc: await PDF.doc(f.buf), k: this.sel(r).a }; }
+      try {
+        const f = await IDB.get('files', r.fileId || r.id);
+        if (!f) throw new Error('O PDF não está mais guardado neste navegador.');
+        this.pv = { id: r.fileId, doc: await PDF.doc(f.buf), k: this.sel(r).a };
+        if (!r.pages) { r.pages = this.pv.doc.numPages; this.save(); }
+      }
       catch (e) { $('#pv-cv').innerHTML = `<p class="mic-why">${esc(e.message || 'Não consegui abrir o PDF.')}</p>`; return; }
     }
     this.page(this.pv.k);
@@ -4772,11 +4708,6 @@ const PT = {
     const w = Math.min(2000, Math.max(700, ($('#pv-cv').clientWidth || 800) * (window.devicePixelRatio || 1)));
     try { const cv = await PDF.canvas(pv.doc, k, w); if (seq !== this.pvSeq) return; cv.className = 'pdfpg'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Página ' + k + ' do PDF'); $('#pv-cv').innerHTML = ''; $('#pv-cv').appendChild(cv); }
     catch (e) { $('#pv-cv').innerHTML = `<p class="mic-why">${esc(e.message || 'Não consegui desenhar a página.')}</p>`; }
-  },
-  async another() { // outra música do mesmo PDF (aproveita as páginas já lidas)
-    const r = this.cur, id = 'p' + Date.now().toString(36);
-    const n = { ...r, id, title: 'Nova música', titled: false, created: Date.now(), updated: Date.now(), abcPages: (r.abcPages || []).slice(), abcManual: null, parts: [], mixer: {}, practice: null, hist: [], from: 1, meta: {}, sel: { a: this.pv ? this.pv.k : 1, b: this.pv ? this.pv.k : 1 } };
-    await IDB.put('scores', n); this.cur = n; this.w = null; this.cache = {}; this.renderOpen(); $('#pt-name').focus(); toast('Nova música criada a partir do mesmo PDF. Marque as páginas dela.');
   },
   edit() {
     const box = $('#pt-edit'); box.hidden = !box.hidden;
@@ -4799,15 +4730,10 @@ const PT = {
 
 RENDER.partituras = () => PT.render();
 $('#pt-file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; PT.add(f); };
-const drop = $('#pt-drop');
-['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('on'); }));
-['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('on'); }));
-drop.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) PT.add(f); });
+$('#pt-paste-ok').onclick = async () => { if (await PT.importText($('#pt-paste').value)) $('#pt-paste').value = ''; };
+$('#pt-need-ok').onclick = async () => { if (PT.cur && await PT.importText($('#pt-need-paste').value, PT.cur)) $('#pt-need-paste').value = ''; };
 $('#pt-list').addEventListener('click', e => { const b = e.target.closest('[data-pt]'); if (b) PT.open(b.dataset.pt); });
 $('#pt-back').onclick = () => PT.close();
-$('#pt-go').onclick = () => PT.read(null);
-$('#pt-stop').onclick = () => PT.stopRead();
-$('#pt-pages').addEventListener('click', e => { const b = e.target.closest('[data-pg]'); if (!b || PT.busy) return; const k = Number(b.dataset.pg); confirmBox(`Ler de novo só a página ${k + 1}?`, 'Ler de novo', () => PT.read(k)); });
 $('#pt-pdfb').onclick = () => PT.showPdf();
 $('#pt-editb').onclick = () => PT.edit();
 $('#pt-apply').onclick = () => PT.applyEdit();
@@ -4827,38 +4753,27 @@ $('#pt-mix').addEventListener('click', e => {
   if (s) { for (const p of PT.cur.parts) PT.cur.mixer[p.id].on = p.id === s.dataset.solo; PT.save(); PT.paintMix(); }
   if (a) { for (const p of PT.cur.parts) PT.cur.mixer[p.id].on = true; PT.save(); PT.paintMix(); }
 });
-$('#pt-key-btn').onclick = () => { const p = $('#pt-keyp'); p.hidden = !p.hidden; PT.paintKey(); };
-$('#pt-key-save').onclick = () => {
-  const v = $('#pt-key').value.trim();
-  try { if (v && !v.startsWith('••')) localStorage.setItem(KKEY, v); localStorage.setItem(KMOD, $('#pt-model').value); } catch (e) { toast('Este navegador não deixa guardar a chave.'); return; }
-  $('#pt-key-msg').textContent = Reader.key() ? 'Chave salva neste navegador.' : 'Cole a chave e salve.'; PT.paintKey();
-};
-$('#pt-key-del').onclick = () => { try { localStorage.removeItem(KKEY); } catch (e) { } $('#pt-key-msg').textContent = 'Chave apagada deste navegador.'; PT.paintKey(); };
-$('#pt-key-test').onclick = async () => {
-  $('#pt-key-save').click(); const msg = $('#pt-key-msg'); msg.textContent = 'Testando…';
-  try { const o = await Reader.call([{ type: 'text', text: 'Responda só: ok' }], { max: 2000 }); msg.textContent = /ok/i.test(o.text) ? 'Funcionou! A leitura de PDF está pronta.' : 'A API respondeu: ' + o.text.slice(0, 80); }
-  catch (e) { msg.textContent = e.message; }
-};
-
-$('#pt-ra').onchange = () => PT.setSel(Number($('#pt-ra').value), Math.max(Number($('#pt-ra').value), Number($('#pt-rb').value)));
-$('#pt-rb').onchange = () => PT.setSel(Math.min(Number($('#pt-ra').value), Number($('#pt-rb').value)), Number($('#pt-rb').value));
 $('#pv-prev').onclick = () => PT.page(PT.pv.k - 1);
 $('#pv-next').onclick = () => PT.page(PT.pv.k + 1);
 $('#pv-k').onchange = e => PT.page(Number(e.target.value));
-$('#pv-a').onclick = () => { const k = PT.pv.k, s = PT.sel(PT.cur); PT.setSel(k, Math.max(k, s.b)); };
-$('#pv-b').onclick = () => { const k = PT.pv.k, s = PT.sel(PT.cur); PT.setSel(Math.min(k, s.a), k); };
-$('#pv-only').onclick = () => PT.setSel(PT.pv.k, PT.pv.k);
-$('#pt-name').onchange = e => { const t = e.target.value.trim().slice(0, 80); if (!t) return; PT.cur.title = t; PT.cur.titled = true; $('#pt-title').textContent = t; PT.save(); };
-$('#pt-another').onclick = () => PT.another();
+// link do Leitor (#pt=…): guarda a música e abre na aba Partituras
+function hashImport() {
+  if (!location.hash.startsWith('#pt=')) return false;
+  const code = location.hash.slice(4);
+  try { history.replaceState(null, '', location.pathname + location.search + '#partituras'); } catch (e) { }
+  App.show('partituras');
+  unpack(code).then(p => PT.importPayload(p)).catch(e => toast(e.message || 'Não consegui abrir o link da partitura.', 6000));
+  return true;
+}
 
 /* ================= INÍCIO ================= */
-if (/[?&]debug/.test(location.search)) window.__sax = { Player, AE, Groove, State, RT, Pulse, analyze, Score, SESSIONS, BLOCKS, LONGAS, exAbc, toggleIx, IX_OPEN, RENDER, App, TV, Finger, FG, fPos, fNote, Mic, MicUI, analyzeMic, makeTracker, ...(typeof PT !== 'undefined' ? { PT, Reader, splitAbc, IDB } : {}) };
+if (/[?&]debug/.test(location.search)) window.__sax = { Player, AE, Groove, State, RT, Pulse, analyze, Score, SESSIONS, BLOCKS, LONGAS, exAbc, toggleIx, IX_OPEN, RENDER, App, TV, Finger, FG, fPos, fNote, Mic, MicUI, analyzeMic, makeTracker, ...(typeof PT !== 'undefined' ? { PT, splitAbc, IDB, unpack } : {}) };
 function boot(hot) {
   State.load(hot);
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) try { window.claude.hot.snapshot(() => ({ s: State.s })); } catch (e) { }
   const top = $('#top'); const setH = () => document.documentElement.style.setProperty('--toph', top.offsetHeight + 'px'); setH(); new ResizeObserver(setH).observe(top);
-  window.addEventListener('hashchange', () => App.show(location.hash.slice(1)));
-  App.show(location.hash.slice(1) || 'hoje');
+  window.addEventListener('hashchange', () => { if (!hashImport()) App.show(location.hash.slice(1)); });
+  if (!hashImport()) App.show(location.hash.slice(1) || 'hoje');
   setTimeout(() => Cloud.init(), 0);
   let rz = 0, lastW = window.innerWidth;
   window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (Math.abs(window.innerWidth - lastW) > 120 && !Player.run) { lastW = window.innerWidth; if (['ritmo', 'teoria'].includes(App.view)) App.refresh(); } }, 300); });

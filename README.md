@@ -1,6 +1,6 @@
 # Sax Tenor em 4 Semanas
 
-Site de estudo de sax tenor: plano de 4 semanas, leitura rítmica (Divisão), levadas brasileiras, teoria, dedilhado, repertório e a aba **Partituras**, onde você envia o PDF da banda para ouvir, tocar junto e treinar.
+Site de estudo de sax tenor: plano de 4 semanas, leitura rítmica (Divisão), levadas brasileiras, teoria, dedilhado, repertório e a aba **Partituras**, onde você treina as músicas da banda: ouvir, tocar junto e fazer o teste.
 
 Nesta versão o **microfone funciona ao vivo**: nos testes de precisão a página ouve o seu sax e confere **a nota** e **o tempo** de cada ataque, com nota final de 0 a 100.
 
@@ -27,12 +27,14 @@ Para atualizar depois: **Add file** › **Upload files**, arraste os arquivos no
 - A nota conferida é a **escrita** para o seu instrumento (sax tenor por padrão; dá para trocar em Plano › ajustes).
 - Funciona no Chrome, Edge, Safari (iPhone, iPad e Mac) e Firefox atualizados. O microfone só liga com o site aberto em `https://` (o GitHub Pages já é).
 
-## Partituras em PDF
+## Partituras (de graça)
 
-- A leitura das notas do PDF é feita pelo Claude através da API da Anthropic, com a **sua chave**. Crie em [console.anthropic.com](https://console.anthropic.com/settings/keys) (Settings › API keys) e coloque créditos. Custa em torno de US$ 0,10 por página no Sonnet e US$ 0,20 no Opus.
-- A chave fica guardada só no navegador do aparelho onde você a digitou. **Nunca** coloque a chave em arquivos do GitHub.
-- A leitura automática pode errar algumas notas: compare com o PDF (botão "Ver o PDF"), use "Ler de novo" numa página ou corrija o texto em "Editar o texto (ABC)".
-- Sem chave: mande o PDF para o Claude no chat, peça a partitura em formato ABC (uma voz `V:` por instrumento) e envie o arquivo `.abc` na aba Partituras.
+- As notas do PDF são lidas pelo **Leitor de partituras**, uma página dentro do Claude: [abrir o Leitor](https://claude.ai/artifact/NSNdS9RafC6gSgZmuCj57B). A leitura usa o seu plano do Claude (conta no limite de uso, como uma conversa) e **não cobra nada à parte**. Não precisa de chave nem de cartão.
+- No Leitor: envie o PDF ou fotos, marque as páginas da música e toque em **Ler as notas**. Na primeira vez o Claude pergunta se a página pode usar o seu plano e mandar imagens: toque em **Permitir**.
+- Confira as notas ao lado da página. Se um compasso não fechar, o Leitor avisa e pede a correção para o Claude.
+- Para trazer a música para o site: escreva uma vez o endereço do seu site no Leitor e toque em **Abrir no meu site**. A música aparece sozinha em Partituras. Ou toque em **Copiar o texto** e cole em Partituras › **Colar as notas**.
+- O link abre no seu navegador padrão. Se você treina em outro navegador, use Copiar e Colar.
+- A leitura pode errar algumas notas: no site, corrija em **Corrigir notas (texto ABC)**, ou leia de novo a página no Leitor.
 - As partituras ficam guardadas no navegador de cada aparelho. Elas não vão para o GitHub.
 
 ## Seu progresso
@@ -45,4 +47,4 @@ O progresso do plano (exercícios marcados, BPMs, testes) fica salvo no navegado
 ## Licenças
 
 - [abcjs](https://github.com/paulrosen/abcjs) (MIT): desenho e tempo das partituras. Licença em `lib/abcjs-LICENSE.txt`.
-- [pdf.js](https://github.com/mozilla/pdf.js) (Apache 2.0): leitura do PDF no navegador. Licença em `lib/pdfjs-LICENSE.txt`.
+- [pdf.js](https://github.com/mozilla/pdf.js) (Apache 2.0): mostra os PDFs guardados no navegador. Licença em `lib/pdfjs-LICENSE.txt`.
