@@ -486,6 +486,58 @@ body.mic-on .followpill{bottom:104px}
 .bnum{position:absolute;font:italic 600 12.5px/1 Jost,system-ui,sans-serif;color:#666;pointer-events:none;z-index:1}
 .tphint{font-size:13.5px;color:var(--mut)}
 .logo .ver{font-size:11px;font-weight:600;letter-spacing:.02em;color:#a7a49d;border:1px solid #444;border-radius:6px;padding:1px 5px;margin-left:2px;align-self:center}
+/* ---------- player acima da partitura (fica no topo ao rolar) ---------- */
+.pbar{position:sticky;top:var(--toph,58px);z-index:24;background:var(--bg);padding:10px 0 8px;margin:8px 0 0;border-bottom:1px solid var(--line)}
+.pbrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.pbrow .sp{flex:1}
+.pbcin{display:none;font-size:32px;line-height:1;color:var(--red);min-width:1.1em;text-align:center}
+.pbcin.on{display:inline-block}
+.pbbpm{gap:6px}
+.pbbpm .big{font-size:24px}
+.pbbpm .bpml{font-size:11px;margin-top:0}
+.pbbpm button{width:36px;height:36px;font-size:19px;border-width:1px}
+.pbbpm input[type=range]{flex:0 1 120px;width:120px}
+.pbopts{display:flex;flex-wrap:wrap;gap:0 18px;padding:6px 0 0}
+.pbar .miclive{margin-top:8px;min-height:0;padding:8px 12px;grid-template-columns:110px auto 1fr;gap:10px}
+.pbar .miclive .nt{font-size:22px}
+.pbar .tap{margin-top:8px}
+.takebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px;padding:8px 12px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.tkinfo{font-size:14.5px}
+.tkinfo span{color:var(--mut)}
+.tkinfo .warn{color:var(--red);font-style:normal;display:block}
+.tkbtns{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.tkbal{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.tkbal input{width:84px;accent-color:var(--red)}
+.btn.on{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--red)}
+.takelist{margin-top:6px;padding:4px 12px 8px;border:1px solid var(--line);border-radius:14px;max-height:42vh;overflow:auto;background:var(--card)}
+.takelist p{margin:6px 0;font-size:14px}
+.takelist ul{list-style:none;margin:0;padding:0}
+.takelist li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0;border-top:1px solid var(--line);font-size:14.5px}
+.takelist li.cur>span:first-child{font-weight:600}
+.takelist .sp{flex:1}
+.reshead{display:flex;align-items:center;gap:8px;margin-top:6px}
+.reshead h3{margin:0}
+.resmore{margin-top:12px}
+.resmore summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.rpart{margin:8px 0 0;font-size:14.5px}
+.bact{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 0;padding:8px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:14.5px}
+.bact .sp{flex:1}
+.bc.sel{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--red)}
+button.bc{cursor:pointer}
+.playhead{position:absolute;left:0;top:0;width:3px;margin-left:-1.5px;border-radius:2px;background:#e2231a;opacity:.8;pointer-events:none;z-index:3;will-change:transform}
+#pt-ex .bnum{pointer-events:auto;cursor:pointer;padding:2px 3px;margin:-2px -3px;border-radius:4px}
+#pt-ex .bnum:hover{background:#fde8e6;color:#e2231a}
+#pt-ex .tphint{margin-top:-4px}
+.pbar .sh{display:none}
+@media (max-width:640px){
+  .pbar{padding:6px 0 6px}.pbrow{gap:6px}.pbrow .btn{min-height:40px;padding:0 13px}
+  .pbar .lg{display:none}.pbar .sh{display:inline}
+  .pbbpm input[type=range]{display:none}.pbbpm .big{font-size:21px}.pbbpm button{width:34px;height:34px}
+  .tpinfo{font-size:14px}.pbcin{font-size:26px}
+  .takebar{padding:6px 8px;gap:4px 8px;margin-top:6px}.tkinfo{font-size:12.5px;line-height:1.3;width:100%}
+  .tkbtns{gap:5px}.tkbtns .btn.sm{min-height:34px;padding:0 10px}.tkbal input{width:64px}
+  .pbar .miclive{grid-template-columns:70px auto 1fr;padding:6px 10px}.pbar .miclive .st{font-size:13px}
+}
 
 </style>
 <script>
@@ -497,7 +549,7 @@ body.mic-on .followpill{bottom:104px}
 <body>
 <header class="top" id="top">
   <div class="wrap">
-    <div class="logo"><i></i>sax tenor em 4 semanas<small class="ver" title="Versão do site">V1</small></div>
+    <div class="logo"><i></i>sax tenor em 4 semanas<small class="ver" title="Versão do site">V2</small></div>
     <nav class="tabs" aria-label="Seções">
       <a href="#hoje" data-v="hoje">Hoje</a>
       <a href="#plano" data-v="plano">Plano</a>
@@ -765,7 +817,7 @@ body.mic-on .followpill{bottom:104px}
   <div id="pt-lib">
     <div class="band" style="padding-bottom:0">
       <h1>partituras</h1>
-      <p class="mut" style="max-width:72ch">Traga a partitura da banda para treinar: ouvir, contar junto e fazer o teste pelo microfone, que confere a nota e o tempo de cada ataque. Você escolhe a sua parte, o andamento e os instrumentos que quer ouvir.</p>
+      <p class="mut" style="max-width:76ch">Traga a partitura da banda: o site toca a música (com repetições, casas, D.S. e Coda), mostra o dedilhado de cada nota e treina você com o metrônomo e o microfone. O treino fica gravado: no fim você vê a nota, onde acertou e onde errou, e ouve a sua gravação junto com a versão certa.</p>
     </div>
     <div class="panel ptadd">
       <h3>adicionar uma música, de graça</h3>
@@ -794,16 +846,16 @@ body.mic-on .followpill{bottom:104px}
     </div>
     <div id="pt-play" hidden>
       <h2 class="pthd">praticar</h2>
-      <p class="mut" style="max-width:78ch;margin-top:6px"><b>Ouvir</b> toca a música no andamento escolhido. <b>Contar junto</b> passa a partitura com o metrônomo. <b>Teste de precisão</b> dá a nota no fim; com <b>Testar com microfone</b> ligado, a página ouve o sax e confere a nota e o tempo de cada ataque. Toque numa nota para ver o dedilhado, ou no espaço de um compasso para tudo começar dali.</p>
+      <p class="mut" style="max-width:80ch;margin-top:6px">O player fica em cima da partitura. <b>Ouvir</b> toca a música no andamento escolhido. <b>Treinar</b> passa o cursor com o metrônomo enquanto você toca: a página ouve o sax, grava, e no fim dá a nota e mostra onde você acertou e onde errou. Depois, ouça <b>a sua gravação</b>, <b>a versão certa</b> ou <b>as duas juntas</b>. Toque numa nota para ver o dedilhado; toque no espaço de um compasso para começar dali.</p>
       <div class="row ptbar">
         <label class="f">Sua parte <select id="pt-part"></select></label>
         <label class="f">Começar no compasso <input type="number" id="pt-from" min="1" value="1" inputmode="numeric"></label>
-        <label class="toggle"><input type="checkbox" id="pt-acc"> Tocar os outros instrumentos durante o teste (use fone)</label>
+        <label class="toggle"><input type="checkbox" id="pt-acc"> Tocar os outros instrumentos durante o treino (use fone)</label>
       </div>
       <p class="mic-why" id="pt-warn" hidden></p>
-      <details class="mixer"><summary>Canais: instrumentos que tocam no "Ouvir" e no "Contar junto"</summary><div id="pt-mix"></div></details>
+      <details class="mixer"><summary>Canais: instrumentos que tocam no "Ouvir"</summary><div id="pt-mix"></div></details>
       <div id="pt-ex"></div>
-      <h3 style="margin-top:22px">seus testes nesta parte</h3>
+      <h3 style="margin-top:22px">seus treinos nesta parte</h3>
       <div id="pt-hist"></div>
     </div>
     <div class="row" style="margin-top:22px"><button class="btn" id="pt-pdfb">Ver o PDF</button><button class="btn" id="pt-editb">Corrigir notas (texto ABC)</button><button class="btn" id="pt-copy">Copiar o texto ABC</button><button class="btn sm" id="pt-del">Apagar</button></div>
@@ -2237,7 +2289,7 @@ function printedMap(tune) {
 function drawBarNums(box, paper, pmap) {
   for (const x of paper.querySelectorAll('.bnum')) x.remove();
   if (!pmap || !pmap.length) return;
-  const pr = paper.getBoundingClientRect(), seen = new Set();
+  const pr = paper.getBoundingClientRect(), seen = new Set(), made = [];
   for (const el of box.querySelectorAll('.abcjs-note.abcjs-v0, .abcjs-rest.abcjs-v0')) {
     const c = el.getAttribute('class') || '', m = c.match(/abcjs-mm(\d+)/); if (!m || seen.has(m[1])) continue;
     seen.add(m[1]);
@@ -2247,7 +2299,17 @@ function drawBarNums(box, paper, pmap) {
     const pbs = box.querySelectorAll(`.abcjs-bar.abcjs-l${L}.abcjs-mm${mm - 1}`), pb = pbs[pbs.length - 1], x = pb ? pb.getBoundingClientRect().left : el.getBoundingClientRect().left - 6;
     const t = document.createElement('span'); t.className = 'bnum'; t.textContent = pmap[mm];
     t.style.left = (x - pr.left) + 'px'; t.style.top = (sb.top - pr.top - 19) + 'px';
-    paper.appendChild(t);
+    paper.appendChild(t); made.push(t);
+  }
+  // não escrever por cima de textos da partitura (D.S., Fine, cifras, casas): sobe ou vai um pouco para a esquerda
+  const txt = [...box.querySelectorAll('.abcjs-annotation, .abcjs-decoration, .abcjs-chord, .abcjs-ending, .abcjs-text')].map(e => e.getBoundingClientRect()).filter(r => r.width > 0);
+  if (!txt.length) return;
+  const hit = r => txt.some(q => r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top);
+  for (const t of made) {
+    const r = t.getBoundingClientRect(); if (!hit(r)) continue;
+    const L = parseFloat(t.style.left), T = parseFloat(t.style.top);
+    const tries = [[0, -13], [0, -24], [-(r.width + 5), 0], [-(r.width + 5), -13], [0, 9]];
+    for (const [dx, dy] of tries) { const q2 = { left: r.left + dx, right: r.right + dx, top: r.top + dy, bottom: r.bottom + dy }; if (!hit(q2)) { t.style.left = (L + dx) + 'px'; t.style.top = (T + dy) + 'px'; break; } }
   }
 }
 // altura (MIDI, nota escrita) de cada nota pela posição no texto ABC: armadura, acidentes que valem até o fim do compasso,
@@ -2285,6 +2347,114 @@ function pitchMap(tune) {
   }
   return map;
 }
+/* ---------- forma da música: repetições, casas, D.S. / D.C. / Fine / Coda ----------
+   O abcjs já toca repetições e casas (1ª/2ª), mas ignora os saltos (D.S., D.C., Coda, Fine).
+   Aqui lemos a estrutura da 1ª voz e montamos a ordem de execução dos compassos. */
+const JUMP_DEC = { segno: ['segno'], coda: ['coda'], fine: ['fine'], 'D.S.': ['DS', null], 'D.C.': ['DC', null], 'D.S.alcoda': ['DS', 'coda'], 'D.S.alfine': ['DS', 'fine'], 'D.C.alcoda': ['DC', 'coda'], 'D.C.alfine': ['DC', 'fine'] };
+function jumpText(s) {
+  const t = String(s || '').replace(/\s+/g, ' ').trim(); if (!t || t.length > 48) return null;
+  const al = /coda|𝄌|⊕/i.test(t) ? 'coda' : /\b(fine|fim)\b/i.test(t) ? 'fine' : null;
+  if (/(^|[^a-z])D\.\s?S\.?|dal segno|ao sinal|do sinal|volta ao 𝄋/i.test(t)) return ['DS', al];
+  if (/(^|[^a-z])D\.\s?C\.?|da capo|ao in[ií]cio|do in[ií]cio/i.test(t)) return ['DC', al];
+  if (/^(to|al|ao|à|a|para( o)?|vai para( o)?|pula para( o)?)\s+(coda|𝄌|⊕)/i.test(t)) return ['tocoda'];
+  if (/^(fine|fim)\.?$/i.test(t)) return ['fine'];
+  if (/^(coda|𝄌|⊕)\.?$/i.test(t)) return ['codatext'];
+  if (/^(segno|sinal|𝄋)$/i.test(t)) return ['segno'];
+  return null;
+}
+function formOf(tune, force) {
+  const M = []; let cur = null, gap = [], meter = null;
+  const meterOf = el => { if (!el) return null; if (el.type === 'common_time') return [4, 4]; if (el.type === 'cut_time') return [2, 2]; const v = el.value && el.value[0]; return v ? [Number(v.num) || 4, Number(v.den) || 4] : null; };
+  for (const line of (tune && tune.lines) || []) {
+    if (!line.staff || !line.staff[0]) continue;
+    const st = line.staff[0]; const m0 = meterOf(st.meter); if (m0) meter = m0;
+    for (const el of (st.voices || [])[0] || []) {
+      if (el.el_type === 'meter') { const m = meterOf(el); if (m) meter = m; continue; }
+      if (el.el_type === 'bar') { if (cur) { M.push(cur); cur = null; gap = []; } gap.push(el); continue; }
+      if (el.el_type !== 'note' || el.startChar == null) continue;
+      if (!cur) { cur = { notes: [], before: gap, meter: meter || [4, 4] }; if (M.length) M[M.length - 1].after = gap; }
+      cur.notes.push(el);
+    }
+  }
+  if (cur) M.push(cur);
+  const n = M.length; if (!n) return { M, order: null };
+  if (!M[n - 1].after) M[n - 1].after = cur ? [] : gap;
+  // casas: números de cada casa (1, 2, "1,2", "1-3")
+  const nums = s => { const o = new Set(); String(s).replace(/(\d+)\s*-\s*(\d+)|(\d+)/g, (_, a, b, c) => { if (c) o.add(+c); else for (let k = +a; k <= +b && k < +a + 9; k++) o.add(k); return ''; }); return o.size ? o : new Set([99]); };
+  const strong = b => /right_repeat|dbl_repeat|thin_thick|thin_thin|thick_thin/.test(b.type || '');
+  let open = null;
+  for (let k = 0; k < n; k++) {
+    for (const b of M[k].before) { if (b.endEnding || (open && strong(b) && !b.startEnding && k > 0)) open = null; if (b.startEnding) open = nums(b.startEnding); }
+    M[k].ending = open;
+    M[k].startRep = M[k].before.some(b => /left_repeat|dbl_repeat/.test(b.type || ''));
+    M[k].endRep = M[k].after.some(b => /right_repeat|dbl_repeat/.test(b.type || ''));
+  }
+  // grupos de casas seguidas: a última casa de cada grupo é a que vale depois de um D.S./D.C.
+  let g = -1; const gmax = [];
+  for (let k = 0; k < n; k++) {
+    if (!M[k].ending) continue;
+    if (!(k > 0 && M[k - 1].ending)) { g++; gmax[g] = 0; }
+    M[k].group = g; for (const x of M[k].ending) if (x !== 99) gmax[g] = Math.max(gmax[g], x);
+  }
+  // sinais e indicações: na nota (início, meio ou fim do compasso) ou na barra antes do compasso k
+  const marks = [];
+  const add = (j, k, where) => { if (j) marks.push({ kind: j[0], al: j[1] || null, k, where }); };
+  const scan = (el, k, where) => {
+    for (const d of el.decoration || []) add(JUMP_DEC[d], k, where);
+    for (const c of el.chord || []) { const nm = c.name || ''; if (c.position === 'default' && !/[.\s𝄋𝄌⊕]/.test(nm)) continue; add(jumpText(nm), k, where); }
+  };
+  for (let k = 0; k <= n; k++) {
+    for (const b of (k < n ? M[k].before : M[n - 1].after)) scan(b, k, 'bar');
+    if (k === n) break;
+    const ns = M[k].notes; ns.forEach((el, i) => scan(el, k, ns.length === 1 ? 'only' : i === 0 ? 'start' : i === ns.length - 1 ? 'end' : 'mid'));
+  }
+  // compasso depois do qual o salto acontece (asFrom) ou compasso de destino
+  const pos = (m, asFrom) => m.where === 'bar' ? (asFrom ? m.k - 1 : m.k) : (asFrom && m.where === 'start' && m.k > 0 ? m.k - 1 : m.k);
+  const ins = marks.find(m => m.kind === 'DS' || m.kind === 'DC');
+  const form = { M, marks, order: null };
+  if (!ins && !force) return form;
+  const insAt = ins ? Math.min(n - 1, pos(ins, true)) : -9; if (ins && insAt < 0) return form;
+  const sg = marks.find(m => m.kind === 'segno'), segno = sg ? Math.min(n - 1, pos(sg, false)) : 0;
+  const fm = marks.find(m => m.kind === 'fine'), fineAt = fm ? pos(fm, true) : null;
+  const cm = marks.filter(m => m.kind === 'coda' || m.kind === 'tocoda' || m.kind === 'codatext');
+  let fromM = cm.find(m => m.kind === 'tocoda') || (cm.length >= 2 ? cm[0] : null), from = fromM ? pos(fromM, true) : null;
+  const tgM = [...cm].reverse().find(m => m !== fromM && (from == null || pos(m, false) > from));
+  let target = tgM ? pos(tgM, false) : null;
+  if (cm.length === 1) { const s = cm[0]; if (pos(s, false) > insAt) { from = null; target = pos(s, false); } else { from = pos(s, true); target = insAt + 1 < n ? insAt + 1 : null; } }
+  if (target != null && target >= n) target = null;
+  if (from != null && (target == null || target <= from)) from = null;
+  let al = ins ? ins.al : null;
+  if (!al) al = target != null ? 'coda' : fineAt != null ? 'fine' : null;
+  if (al === 'coda' && target == null) al = null;
+  if (al === 'coda' && from == null) from = insAt; // sem o "To Coda": volta até o D.S. e vai para a Coda
+  if (al === 'fine' && fineAt == null) al = null;
+  const kindDS = !!ins && ins.kind === 'DS';
+  // desdobra: repetições e casas na 1ª passagem; depois do salto, sem repetições e só a última casa
+  const order = []; let i = 0, pass = 1, repStart = 0, back = false, jumped = false, guard = 0;
+  while (i < n && guard++ < 6000) {
+    const m = M[i];
+    if (!jumped && !back && !m.ending && i > 0 && M[i - 1].ending && order[order.length - 1] === i - 1) { pass = 1; repStart = i; } // depois das casas: seção nova
+    if (m.startRep && !back && !jumped) { repStart = i; pass = 1; }
+    back = false;
+    if (m.ending) {
+      const last = gmax[m.group] || 1;
+      const ok = jumped ? (m.ending.has(last) || m.ending.has(99)) : (m.ending.has(pass) || (m.ending.has(99) && pass >= last));
+      if (!ok) { if (jumped && al === 'coda' && i === from) { i = target; continue; } i++; continue; }
+    }
+    order.push(i);
+    if (jumped && al === 'coda' && i === from) { i = target; continue; }
+    if (jumped && al === 'fine' && i === fineAt) break;
+    if (m.endRep && !jumped) {
+      const need = m.ending ? Math.max(2, gmax[m.group] || 2) : 2;
+      if (pass < need) { pass++; i = repStart; back = true; continue; }
+      pass = 1; repStart = i + 1;
+    }
+    if (!jumped && i === insAt) { jumped = true; i = kindDS ? segno : 0; continue; }
+    i++;
+  }
+  form.order = order; if (ins) form.jump = { kind: ins.kind, al, insAt, segno, from, target, fineAt };
+  return form;
+}
 const Score = {
   render(el, abc, o = {}) {
     el.innerHTML = '';
@@ -2301,16 +2471,18 @@ const Score = {
     let v;
     try { v = ABCJS.renderAbc(el, abc, opt)[0]; } catch (e) { el.textContent = typeof ABCJS === 'undefined' ? 'Não consegui desenhar a partitura: o desenho de partituras não carregou. Recarregue a página.' : 'Não consegui desenhar a partitura: o texto das notas tem um erro. Abra "Corrigir notas (texto ABC)" e confira, ou leia a página de novo no Leitor.'; return { evs: [], total: 0 }; }
     try { v.setUpAudio({ midiTranspose: o.vt || 0 }); } catch (e) { }
-    const evs = []; let total = 0, bar = -1;
-    let pm = null; if (!o.vt) try { pm = pitchMap(ABCJS.parseOnly(abc)[0]); } catch (e) { pm = null; } // o parse guarda as mudanças de tom no meio da linha
+    let raw = [], total = 0, tune = null, pm = null, form = null;
+    try { tune = ABCJS.parseOnly(abc)[0]; } catch (e) { tune = null; } // o parse guarda as mudanças de tom no meio da linha
+    if (!o.vt && tune) try { pm = pitchMap(tune); } catch (e) { pm = null; }
+    if (tune) try { form = formOf(tune, true); } catch (e) { form = null; }
     try {
       const tc = new ABCJS.TimingCallbacks(v, { qpm: 60 });
       for (const e of tc.noteTimings) {
         if (e.type === 'end') { total = e.milliseconds / 1000; continue; }
         if (e.type !== 'event') continue;
+        const chars = e.startCharArray && e.startCharArray.length ? e.startCharArray : [e.startChar];
         let pitches = null;
         if (pm) { // altura pela nota escrita (todas as vozes que começam neste instante)
-          const chars = e.startCharArray && e.startCharArray.length ? e.startCharArray : [e.startChar];
           let known = false; const ms = [];
           for (const c of chars) { const m = pm.get(c); if (!m) continue; known = true; if (m.rest || m.cont) continue; ms.push(...m.midis); }
           if (known) pitches = ms.map(p => ({ p, d: 0 }));
@@ -2318,26 +2490,106 @@ const Score = {
         if (!pitches) pitches = (e.midiPitches || []).map(p => ({ p: p.pitch, d: p.duration * 4 }));
         const els = (e.elements || []).flat();
         const isRest = els.some(x => (x.getAttribute('class') || '').includes('abcjs-rest'));
-        if (e.measureStart) bar++;
-        evs.push({ beat: Math.round(e.milliseconds) / 1000, pitches, els, rest: isRest, tieCont: !isRest && !pitches.length, bar: Math.max(0, bar), mn: e.measureNumber });
+        raw.push({ beat: Math.round(e.milliseconds) / 1000, pitches, els, rest: isRest, tieCont: !isRest && !pitches.length, mn: e.measureNumber, ms: !!e.measureStart, chars });
       }
-      total = Math.max(total, evs.length ? evs[evs.length - 1].beat : 0);
-      // duração de cada nota: até o próximo ataque ou pausa (as ligaduras somam)
-      for (let i = 0; i < evs.length; i++) {
-        const e = evs[i]; if (!e.pitches.length || e.pitches[0].d) continue;
-        let j = i + 1; while (j < evs.length && evs[j].tieCont) j++;
-        const d = Math.max(0.05, (j < evs.length ? evs[j].beat : total) - e.beat);
-        for (const p of e.pitches) p.d = d;
-      }
+      total = Math.max(total, raw.length ? raw[raw.length - 1].beat : 0);
     } catch (e) { }
+    // compassos na ordem do abcjs (repetições e casas já desdobradas)
+    let inst = [];
+    for (const e of raw) { if (!inst.length || e.ms) inst.push({ mn: e.mn, t0: e.beat, evs: [] }); inst[inst.length - 1].evs.push(e); }
+    inst.forEach((I, k) => { I.dur = Math.max(0, (k + 1 < inst.length ? inst[k + 1].t0 : total) - I.t0); });
+    const c2m = new Map(); for (const e of raw) for (const c of e.chars) if (!c2m.has(c)) c2m.set(c, e.mn);
+    const mnMeter = new Map(); if (form) for (const m of form.M) { const mn = c2m.get(m.notes[0].startChar); if (mn != null && !mnMeter.has(mn)) mnMeter.set(mn, m.meter); }
+    const jumps = !!(form && form.jump);
+    if (form && form.order && form.order.length) { // ordem de execução: repetições, casas e saltos (D.S. / D.C. / Coda / Fine)
+      const tpl = new Map(); for (const I of inst) if (!tpl.has(I.mn)) tpl.set(I.mn, I);
+      const seq = form.order.map(k => tpl.get(c2m.get(form.M[k].notes[0].startChar)));
+      if (seq.every(Boolean)) inst = seq;
+    }
+    const hm = (abc.match(/^M:\s*([^\n%]+)/m) || [])[1] || '4/4', hmt = hm.trim() === 'C' ? [4, 4] : hm.trim() === 'C|' ? [2, 2] : (hm.match(/(\d+)\s*\/\s*(\d+)/) || []).slice(1).map(Number);
+    const evs = [], meas = []; let T = 0;
+    inst.forEach((I, b) => {
+      meas.push({ beat: T, dur: I.dur, mn: I.mn, bar: b, meter: mnMeter.get(I.mn) || (hmt.length === 2 ? hmt : [4, 4]) });
+      for (const e of I.evs) evs.push({ beat: Math.round((T + e.beat - I.t0) * 1000) / 1000, pitches: e.pitches.map(p => ({ ...p })), els: e.els, rest: e.rest, tieCont: e.tieCont, bar: b, mn: e.mn });
+      T += I.dur;
+    });
+    if (inst.length) total = Math.round(T * 1000) / 1000;
+    // duração de cada nota: até o próximo ataque ou pausa (as ligaduras somam)
+    for (let i = 0; i < evs.length; i++) {
+      const e = evs[i]; if (!e.pitches.length || e.pitches[0].d) continue;
+      let j = i + 1; while (j < evs.length && evs[j].tieCont) j++;
+      const d = Math.max(0.05, (j < evs.length ? evs[j].beat : total) - e.beat);
+      for (const p of e.pitches) p.d = d;
+    }
     const pmap = printedMap(v);
     for (const e of evs) e.pn = e.mn != null && pmap[e.mn] != null ? pmap[e.mn] : (e.mn != null ? e.mn : e.bar) + 1;
-    return { v, evs, total, abc, pmap };
+    for (const m of meas) m.pn = m.mn != null && pmap[m.mn] != null ? pmap[m.mn] : (m.mn != null ? m.mn : m.bar) + 1;
+    return { v, evs, total, abc, pmap, meas, jumps, form: form ? form.jump || null : null };
+  },
+  // começa no compasso impresso n: corta a linha do tempo na 1ª vez que esse compasso (ou um seguinte) aparece
+  trimFrom(sc, n) {
+    if (!sc || n <= 1) return sc;
+    const i = sc.evs.findIndex(e => (e.pn != null ? e.pn : e.bar + 1) >= n); if (i <= 0) return sc;
+    return this.sliceFrom(sc, sc.evs[i].beat);
+  },
+  // começa no tempo b0 (em semínimas): eventos e compassos dali em diante; startBeat = posição na linha do tempo completa
+  sliceFrom(sc, b0) {
+    if (!sc || !(b0 > 0)) return sc;
+    const r3 = x => Math.round(x * 1000) / 1000;
+    return { ...sc, evs: sc.evs.filter(e => e.beat >= b0 - 1e-6).map(e => ({ ...e, beat: r3(e.beat - b0) })), total: r3(sc.total - b0), startBeat: r3((sc.startBeat || 0) + b0),
+      meas: (sc.meas || []).filter(m => m.beat >= b0 - 1e-6).map(m => ({ ...m, beat: r3(m.beat - b0) })) };
   },
   clear(sc, cls) { for (const e of sc.evs) for (const x of e.els) x.classList.remove(...cls); }
 };
 
 /* ---------- player de exercício (ouvir / contar / testar) ---------- */
+/* pulsos do metrônomo alinhados aos compassos (em semínimas desde o início da música).
+   Anacruse: alinhada pelo fim do compasso. Contagem: compassos cheios antes do 1º tempo forte. */
+function meterUnit(mt) { const n = (mt && mt[0]) || 4, d = (mt && mt[1]) || 4, comp = d === 8 && n % 3 === 0 && n >= 6; return { bl: comp ? 1.5 : 4 / d, nb: comp ? n / 3 : n, L: n * 4 / d }; }
+function pulseGrid(sc, countPulses) {
+  const ms = sc.meas || []; if (!ms.length) return null;
+  const pulses = [], r3 = x => Math.round(x * 1000) / 1000;
+  ms.forEach((m, i) => {
+    const u = meterUnit(m.meter), off = i === 0 && m.dur < u.L - 0.01 ? u.L - m.dur : 0;
+    for (let j = 0; j < u.nb; j++) { const b = j * u.bl - off; if (b < -1e-6 || b >= m.dur - 1e-6) continue; pulses.push({ beat: r3(m.beat + b), acc: j === 0, n: j + 1 }); }
+  });
+  const u0 = meterUnit(ms[0].meter), pick = ms[0].dur < u0.L - 0.01 ? ms[0].dur : 0;
+  const bars = countPulses > 0 ? Math.max(1, Math.round(countPulses / u0.nb)) : 0, lead = [];
+  for (let j = 0; j < bars * u0.nb; j++) { const b = pick - bars * u0.L + j * u0.bl; if (b < -1e-6) lead.push({ beat: r3(b), acc: j % u0.nb === 0, n: (j % u0.nb) + 1 }); }
+  return { lead, pulses };
+}
+/* cursor: linha vertical que anda pela partitura junto com a música */
+function makePlayhead(paper, box) {
+  let el = paper.querySelector('.playhead'); if (!el) { el = document.createElement('div'); el.className = 'playhead'; el.hidden = true; paper.appendChild(el); }
+  return {
+    el, sc: null, cache: null,
+    reset(sc) { if (sc) this.sc = sc; this.cache = null; },
+    meta(i) {
+      if (!this.cache) this.cache = new Array(this.sc.evs.length);
+      if (this.cache[i] !== undefined) return this.cache[i];
+      const e = this.sc.evs[i], n = e && e.els && e.els[0]; let m = null;
+      if (n && n.isConnected) {
+        const pr = paper.getBoundingClientRect(), c = n.getAttribute('class') || '', L = (c.match(/abcjs-l(\d+)/) || [])[1], mm = (c.match(/abcjs-mm(\d+)/) || [])[1];
+        const head = n.querySelector('.abcjs-notehead') || n, r = head.getBoundingClientRect();
+        const st = box.querySelector(`.abcjs-staff.abcjs-l${L}`), sr = st ? st.getBoundingClientRect() : r;
+        let endX = sr.right - pr.left;
+        for (const b of box.querySelectorAll(`.abcjs-bar.abcjs-l${L}.abcjs-mm${mm}`)) { const br = b.getBoundingClientRect(); if (br.left > r.left) { endX = br.left - pr.left; break; } }
+        m = { x: r.left - pr.left + Math.min(r.width, 14) / 2, top: sr.top - pr.top - 18, bot: sr.bottom - pr.top + 18, L, endX };
+      }
+      return (this.cache[i] = m);
+    },
+    update(beat, idx) {
+      const sc = this.sc, el = this.el; if (!sc || idx < 0 || beat < 0 || beat >= sc.total) { el.hidden = true; return; }
+      const a = this.meta(idx); if (!a) { el.hidden = true; return; }
+      const nx = idx + 1 < sc.evs.length ? this.meta(idx + 1) : null;
+      const t0 = sc.evs[idx].beat, t1 = idx + 1 < sc.evs.length ? sc.evs[idx + 1].beat : sc.total;
+      const x1 = nx && nx.L === a.L && nx.x > a.x ? nx.x : a.endX;
+      const f = t1 > t0 ? Math.min(1, Math.max(0, (beat - t0) / (t1 - t0))) : 0;
+      el.style.transform = `translate(${(a.x + (x1 - a.x) * f).toFixed(1)}px,${a.top.toFixed(1)}px)`; el.style.height = (a.bot - a.top).toFixed(1) + 'px'; el.hidden = false;
+    },
+    hide() { this.el.hidden = true; }
+  };
+}
 const Player = {
   run: null, rafId: 0, pumpId: 0,
   async play(sc, o) {
@@ -2345,26 +2597,40 @@ const Player = {
     this.stop(true);
     Groove.stop();
     const c = AE.ctx, spb = 60 / o.bpm, bpb = o.bpb || 2;
+    const G = pulseGrid(sc, o.countIn || 0);
+    const lead = G ? G.lead : Array.from({ length: o.countIn || 0 }, (_, b) => ({ beat: b - o.countIn, acc: b % bpb === 0, n: (b % bpb) + 1 }));
+    const pulses = G ? G.pulses : Array.from({ length: Math.round(sc.total) }, (_, b) => ({ beat: b, acc: b % bpb === 0 }));
+    const until = o.until != null ? Math.min(o.until, sc.total) : sc.total;
     const t0 = c.currentTime + 0.3;
-    const tS = t0 + o.countIn * spb;
-    const bus = AE.openRoute(); AE.closeRoute();
+    const tS = t0 + Math.max(lead.length ? -lead[0].beat * spb : 0, o.preroll || 0);
+    const bus = AE.openRoute(o.synVol == null ? 0.85 : o.synVol); AE.closeRoute();
     const jobs = []; // [tempo, função]
     const clk = (t, acc, v) => o.tick ? AE.tick(t, acc, v) : AE.click(t, acc, v);
-    for (let b = 0; b < o.countIn; b++) jobs.push([t0 + b * spb, () => clk(t0 + b * spb, b % bpb === 0, 1)]);
-    if (o.click) for (let b = 0; b < Math.round(sc.total); b++) { const t = tS + b * spb; jobs.push([t, () => clk(t, b % bpb === 0, 0.75)]); }
+    for (const p of lead) { const t = tS + p.beat * spb; jobs.push([t, () => clk(t, p.acc, 1)]); }
+    if (o.click) for (const p of pulses) { if (p.beat >= until - 1e-6) break; const t = tS + p.beat * spb; jobs.push([t, () => clk(t, p.acc, 0.75)]); }
     const off = o.soundOff != null ? o.soundOff : INSTR[State.s.ins || 'tenor'].off;
-    if (o.mode === 'listen' && o.self !== false) for (const e of sc.evs) for (const p of e.pitches) {
-      const t = tS + e.beat * spb, d = Math.max(0.08, p.d * spb * 0.92);
+    if (o.mode === 'listen' && o.self !== false) for (const e of sc.evs) { if (e.beat >= until - 1e-6) break; for (const p of e.pitches) {
+      const t = tS + e.beat * spb, d = Math.max(0.08, Math.min(p.d, until - e.beat) * spb * 0.92);
       if (o.timbre) jobs.push([t, () => AE.voice(o.timbre, t, p.p + off, d, o.vol == null ? 0.85 : o.vol)]);
       else if (o.sound === 'sax') jobs.push([t, () => AE.sax(t, p.p + off, d, 0.85)]); else jobs.push([t, () => AE.wood(t, 1)]);
-    }
-    for (const ch of (o.extra || [])) for (const e of ch.evs) for (const p of e.pitches) {
-      const t = tS + e.beat * spb, d = Math.max(0.08, p.d * spb * 0.92);
+    } }
+    for (const ch of (o.extra || [])) for (const e of ch.evs) { if (e.beat >= until - 1e-6) break; for (const p of e.pitches) {
+      const t = tS + e.beat * spb, d = Math.max(0.08, Math.min(p.d, until - e.beat) * spb * 0.92);
       jobs.push([t, () => AE.voice(ch.timbre, t, p.p + ch.off, d, ch.vol)]);
-    }
+    } }
     jobs.sort((x, y) => x[0] - y[0]);
-    const exp = sc.evs.filter(e => e.pitches.length).map(e => tS + e.beat * spb);
-    this.run = { t0, tS, spb, bpb, end: tS + sc.total * spb, sc, o, taps: [], exp, last: -1, bus, jobs, ji: 0, mic: !!o.mic, noFollow: false };
+    const end = tS + until * spb;
+    // gravação do treino (ouvir de novo): o segundo "at" do áudio corresponde ao tempo 0 da música
+    let src = null, recBus = null;
+    if (o.rec && o.rec.buf) {
+      recBus = c.createGain(); recBus.gain.value = o.rec.vol == null ? 1 : o.rec.vol; recBus.connect(AE.out);
+      src = c.createBufferSource(); src.buffer = o.rec.buf; src.connect(recBus);
+      const pos = o.rec.at - (tS - t0); // posição no áudio no instante t0
+      try { if (pos >= 0) src.start(t0, pos); else src.start(t0 - pos, 0); src.stop(end + 0.4); } catch (e) { }
+    }
+    const exp = sc.evs.filter(e => e.pitches.length && e.beat < until - 1e-6).map(e => tS + e.beat * spb);
+    this.run = { t0, tS, spb, bpb, end, until, sc, o, taps: [], exp, last: -1, bus, recBus, src, jobs, ji: 0, mic: !!o.mic, noFollow: false, lead: lead.map(p => ({ t: tS + p.beat * spb, n: p.n })), ph: o.playhead || null };
+    if (this.run.ph) this.run.ph.reset(sc);
     Follow.hide();
     this.pump();
     clearInterval(this.pumpId); this.pumpId = setInterval(() => this.pump(), 120);
@@ -2379,31 +2645,45 @@ const Player = {
     try { while (r.ji < r.jobs.length && r.jobs[r.ji][0] < lim) { const j = r.jobs[r.ji++]; if (j[0] > AE.ctx.currentTime - 0.02) j[1](); } }
     finally { AE.route = null; }
   },
+  setMix(syn, rec) { const r = this.run; if (!r) return; if (syn != null && r.bus) r.bus.gain.value = syn; if (rec != null && r.recBus) r.recBus.gain.value = rec; },
   frame() {
     const r = this.run; const now = AE.heardNow();
     const beat = (now - r.tS) / r.spb;
-    if (r.o.onCount) r.o.onCount(beat < 0 && now >= r.t0 ? Math.floor((now - r.t0) / r.spb) + 1 : 0, beat, r);
+    let cn = 0; if (now < r.tS) for (const L of r.lead) if (L.t <= now + 0.01) cn = L.n;
+    if (r.o.onCount) r.o.onCount(cn, beat, r);
     let idx = r.last < 0 ? -1 : r.last;
     if (beat < 0) idx = -1;
     else { if (idx < 0) idx = 0; while (idx + 1 < r.sc.evs.length && r.sc.evs[idx + 1].beat <= beat + 0.001) idx++; if (r.sc.evs[idx].beat > beat + 0.001) idx = -1; }
+    if (beat >= r.until) idx = -1;
     if (idx !== r.last) {
       if (r.last >= 0) for (const x of r.sc.evs[r.last].els) x.classList.remove('hl');
-      if (idx >= 0 && beat < r.sc.total) {
+      if (idx >= 0) {
         for (const x of r.sc.evs[idx].els) x.classList.add('hl');
-        if (r.o.follow && !r.noFollow && r.sc.evs[idx].els[0]) { const bx = r.sc.evs[idx].els[0].getBoundingClientRect(); if (bx.top < 90 || bx.bottom > innerHeight - 110) { Follow.autoT = performance.now(); r.sc.evs[idx].els[0].scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
+        if (r.o.follow && !r.noFollow && r.sc.evs[idx].els[0]) {
+          const bx = r.sc.evs[idx].els[0].getBoundingClientRect(), top = r.o.followTop ? r.o.followTop() : 90;
+          if (bx.top < top + 20 || bx.bottom > innerHeight - 110) { Follow.autoT = performance.now(); const y = scrollY + bx.top - top - Math.max(60, (innerHeight - top) * 0.3); scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }
+        }
       }
       r.last = idx;
     }
+    if (r.ph) r.ph.update(beat, idx >= 0 ? idx : (beat >= 0 && beat < r.until ? r.last : -1));
+    if (r.o.onFrame) r.o.onFrame(beat, r);
     if (now > r.end + 0.35) this.finish();
   },
   tap(ts) { const r = this.run; if (!r || r.o.mode !== 'test' || r.mic) return false; r.taps.push(AE.evtTime(ts)); if (r.o.onTap) r.o.onTap(r); return true; },
+  cleanup(r) {
+    if (r.last >= 0) for (const x of r.sc.evs[r.last].els) x.classList.remove('hl');
+    if (r.ph) r.ph.hide();
+    if (r.src) try { r.src.stop(); } catch (e) { }
+    if (r.recBus) AE.kill(r.recBus);
+    cancelAnimationFrame(this.rafId); clearInterval(this.pumpId); Follow.hide();
+  },
   finish() {
     const r = this.run; if (!r) return;
-    if (r.last >= 0) for (const x of r.sc.evs[r.last].els) x.classList.remove('hl');
-    this.run = null; cancelAnimationFrame(this.rafId); clearInterval(this.pumpId); Follow.hide();
+    this.run = null; this.cleanup(r);
     if (r.o.onEnd) r.o.onEnd(r);
   },
-  stop(silent) { const r = this.run; if (!r) return; AE.kill(r.bus); clearInterval(this.pumpId); if (r.last >= 0) for (const x of r.sc.evs[r.last].els) x.classList.remove('hl'); this.run = null; cancelAnimationFrame(this.rafId); Follow.hide(); if (!silent && r.o.onStop) r.o.onStop(); }
+  stop(silent) { const r = this.run; if (!r) return; AE.kill(r.bus); this.run = null; this.cleanup(r); if (!silent && r.o.onStop) r.o.onStop(r); }
 };
 /* ---------- rolar a página à vontade enquanto toca ----------
    A partitura segue a nota tocada; se a pessoa rolar a página, ela para de seguir e aparece "Seguir a partitura". */
@@ -2880,7 +3160,7 @@ function analyzeMic(r, heard, o) {
   else next = `Baixe para ♩=${Math.max(40, Math.round(r.o.bpm - 8))} e toque devagar, contando.`;
   const tieT = sc.evs.filter(e => e.tieCont).map(e => r.tS + e.beat * spb);
   const extraMarks = extrasT.map(d => ({ t: d.t, tie: tieT.some(x => Math.abs(x - d.t) < 0.09), w: Math.round(d.w) }));
-  return { mic: true, res, bars: bars.map(B => ({ n: B.n, pass: B.pass, st: B.st, txt: B.txt, lbl: B.lbl, notes: B.notes })), where, mean, mae, okN, nearN, miss, extras: extrasT.length, extraMarks, pct, pitchPct, score, tips, next, taps: det.map(d => d.t), exp: exp.map(e => e.t), tS: r.tS, spb, total: sc.total, checkP };
+  return { mic: true, res, bars: bars.map(B => ({ key: B.key, n: B.n, pass: B.pass, st: B.st, txt: B.txt, lbl: B.lbl, notes: B.notes })), where, mean, mae, okN, nearN, miss, extras: extrasT.length, extraMarks, pct, pitchPct, score, tips, next, taps: det.map(d => d.t), exp: exp.map(e => e.t), tS: r.tS, spb, total: sc.total, checkP };
 }
 
 /* ================= UTIL ================= */
@@ -3794,60 +4074,148 @@ $('#mc-zero').onclick = () => { State.dev.micLat = null; State.saveDev(); MicSet
 $('#mc-sens').oninput = e => { State.dev.micSens = Number(e.target.value); State.saveDev(); if (Mic.T) Mic.T.margin = State.dev.micSens; };
 $('#mc-dev').onchange = async e => { State.dev.micDev = e.target.value; State.saveDev(); if (Mic.on) { Mic.stop(); try { await Mic.start(); } catch (err) { toast(err.message); } } };
 
+/* ================= GRAVAÇÃO DO TREINO =================
+   Durante o treino com microfone, o som do sax é gravado no mesmo relógio da música:
+   dá para ouvir de novo com o cursor andando, comparar com a versão certa e baixar em WAV. */
+const Rec = {
+  cap: null,
+  start() {
+    const sr = AE.ctx.sampleRate;
+    this.cap = { sr, parts: [], f0: null, fEnd: 0, max: sr * 60 * 15 };
+    Mic.raw = (d, f) => this.push(d, f);
+  },
+  push(d, f) {
+    const c = this.cap; if (!c) return;
+    if (c.f0 == null) c.f0 = f;
+    if (f - c.f0 > c.max || f < c.f0) return;
+    c.parts.push([f, d]); c.fEnd = Math.max(c.fEnd, f + d.length);
+  },
+  stop() { if (Mic.raw) Mic.raw = null; const c = this.cap; this.cap = null; return c; },
+  // áudio da gravação: 1 canal, ~24 kHz, 16 bits (passa-baixa [1 3 3 1]/8 antes de cada metade)
+  build(c) {
+    if (!c || c.f0 == null || !c.parts.length) return null;
+    let x = new Float32Array(c.fEnd - c.f0), sr = c.sr;
+    for (const [f, d] of c.parts) { const o = f - c.f0; if (o + d.length <= x.length) x.set(d, o); else x.set(d.subarray(0, x.length - o), o); }
+    while (sr >= 44000) {
+      const m = Math.floor(x.length / 2), y = new Float32Array(m);
+      for (let i = 0; i < m; i++) { const j = 2 * i; y[i] = ((j > 0 ? x[j - 1] : 0) + 3 * x[j] + 3 * (x[j + 1] || 0) + (x[j + 2] || 0)) / 8; }
+      x = y; sr /= 2;
+    }
+    let pk = 0; for (let i = 0; i < x.length; i++) { const a = Math.abs(x[i]); if (a > pk) pk = a; }
+    const g = pk > 1e-4 ? Math.min(16, 0.9 / pk) : 1, pcm = new Int16Array(x.length);
+    for (let i = 0; i < x.length; i++) pcm[i] = Math.max(-32767, Math.min(32767, Math.round(x[i] * g * 32767)));
+    return { sr, pcm, f0: c.f0, srIn: c.sr, gain: g };
+  },
+  buffer(t) {
+    const b = AE.ctx.createBuffer(1, Math.max(1, t.pcm.length), t.sr), ch = b.getChannelData(0);
+    for (let i = 0; i < t.pcm.length; i++) ch[i] = t.pcm[i] / 32768;
+    return b;
+  },
+  wav(t) {
+    const n = t.pcm.length, h = new DataView(new ArrayBuffer(44));
+    const w = (o, s) => { for (let i = 0; i < s.length; i++) h.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, 'RIFF'); h.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); h.setUint32(16, 16, true); h.setUint16(20, 1, true); h.setUint16(22, 1, true);
+    h.setUint32(24, t.sr, true); h.setUint32(28, t.sr * 2, true); h.setUint16(32, 2, true); h.setUint16(34, 16, true); w(36, 'data'); h.setUint32(40, n * 2, true);
+    return new Blob([h.buffer, t.pcm.buffer.slice(t.pcm.byteOffset, t.pcm.byteOffset + n * 2)], { type: 'audio/wav' });
+  },
+  dur(t) { return t.pcm.length / t.sr; }
+};
+
 /* ================= WIDGET DE PARTITURA (ouvir / contar / testar) ================= */
 function makeEx(root, cfg) {
   const id = cfg.id;
-  root.innerHTML = `${cfg.transport ? `
-  <div class="tpbar"><span class="tpinfo" id="${id}-tpi"></span><button class="btn sm" data-x="rewind" id="${id}-rw" hidden>⏮ Voltar ao compasso 1</button><span class="sp"></span>
-    <span class="tphint">Toque numa nota: dedilhado · toque no espaço de um compasso: começa dali</span></div>` : ''}
-  <div class="paper"><div class="abc${cfg.finger || cfg.transport ? ' ftap' : ''}" id="${id}-abc"></div><div class="countin" id="${id}-cin"></div></div>${cfg.finger && !cfg.transport ? '<p class="mut fhint">Toque numa nota para ver o dedilhado e ouvir a nota.</p>' : ''}
+  const resHtml = `<div class="result" id="${id}-res">${cfg.transport ? `<div class="reshead"><h3>resultado do treino</h3><span class="sp"></span><button class="btn sm" data-x="reshide">Esconder</button></div>` : '<h3 style="margin-top:6px">resultado</h3>'}
+    <div class="rstats"><div class="stat mstat" hidden><div class="big" id="${id}-score"></div><div class="mut">nota final (0 a 100)</div></div><div class="stat mstat" hidden><div class="big" id="${id}-pp"></div><div class="mut">notas certas</div></div><div class="stat"><div class="big" id="${id}-pct"></div><div class="mut" id="${id}-pctl">na mosca (até 35 ms)</div></div><div class="stat"><div class="big" id="${id}-mean"></div><div class="mut" id="${id}-meanl">tendência média</div></div><div class="stat"><div class="big" id="${id}-mae"></div><div class="mut">erro médio</div></div></div>
+    <p class="mut rpart" id="${id}-rpart" hidden></p>
+    <div class="legend"><span><i style="background:#111"></i>na mosca</span><span><i style="background:#b77900"></i><em id="${id}-nearl">perto (até 70 ms)</em></span><span class="mstat" hidden><i style="background:#7c3aed;border-radius:2px"></i>nota errada</span><span><i style="background:#1d4ed8"></i>adiantou</span><span><i style="background:#e2231a"></i>atrasou</span><span><i style="background:#9a9a9a"></i>faltou</span><span><i style="border:2px solid #e2231a;width:8px;height:8px"></i>toque a mais</span></div>
+    <div class="bmap" id="${id}-bmap" hidden><h4>onde você acertou e onde errou</h4><div class="bars" id="${id}-bars"></div><div class="bact" id="${id}-bact" hidden></div><p class="mut bhint" id="${id}-bhint"></p><ul class="bwhere" id="${id}-where"></ul></div>
+    ${cfg.transport ? '<details class="resmore"><summary>Mais detalhes: linha do tempo e dicas</summary>' : ''}
+    <div class="fig" style="min-height:130px;margin-top:8px"><svg id="${id}-tl" role="img" aria-label="Linha do tempo: cada toque comparado com a nota escrita"></svg></div><p class="mut" style="font-size:14px;margin-top:2px">Traço = nota escrita; bolinha = seu toque. Bolinha à esquerda do traço = adiantou; à direita = atrasou.</p>
+    <ul class="tips" id="${id}-tips"></ul><p id="${id}-next" style="font-weight:600;font-size:18px"></p>${cfg.transport ? '</details>' : ''}</div>`;
+  const micHtml = `<div class="miclive" id="${id}-ml" hidden><span class="lv"><i></i></span><b class="nt">—</b><span class="st">o microfone está ouvindo e gravando: toque junto com o cursor</span></div>`;
+  const bpmHtml = `<div class="bpm${cfg.transport ? ' pbbpm' : ''}"><button data-x="minus" aria-label="Menos BPM">−</button><div><div class="big" id="${id}-bpm">70</div><div class="mut bpml">bpm</div></div><button data-x="plus" aria-label="Mais BPM">+</button><input type="range" min="40" max="${cfg.transport ? 200 : 180}" id="${id}-rng" aria-label="Andamento"></div>`;
+  if (cfg.transport) root.innerHTML = `
+  <div class="pbar" id="${id}-pbar">
+    <div class="pbrow">
+      <button class="btn pri" data-x="listen">${PLAY} Ouvir</button>${cfg.test ? '<button class="btn red" data-x="test">● Treinar</button>' : ''}<button class="btn" data-x="pause" hidden>❚❚ Pausar</button><button class="btn" data-x="stop" hidden>${STOP} Parar</button>
+      <b class="pbcin" id="${id}-cin" aria-live="polite"></b>
+      <span class="tpinfo" id="${id}-tpi"></span><button class="btn sm" data-x="rewind" id="${id}-rw" hidden aria-label="Voltar ao compasso 1">⏮<span class="lg"> Compasso 1</span></button>
+      <span class="sp"></span>${bpmHtml}
+      <button class="btn sm" data-x="opts" id="${id}-ob" aria-expanded="false" aria-controls="${id}-opts">Opções</button>
+    </div>
+    <div class="pbopts" id="${id}-opts" hidden>
+      <label class="toggle"><input type="checkbox" id="${id}-clkl"> Metrônomo no Ouvir</label>
+      <label class="toggle"><input type="checkbox" id="${id}-clk"> Metrônomo no Treinar</label>
+      ${cfg.test ? `<label class="toggle micsw"><input type="checkbox" id="${id}-mic"> ${MIC_ICON} Treinar com o microfone (grava e confere nota e tempo)</label>` : ''}
+      ${cfg.optsHtml || ''}
+    </div>
+    ${cfg.test ? micHtml + `<button class="tap" id="${id}-tap" hidden>Toque aqui no ritmo (ou barra de espaço)</button>` : ''}
+    <div class="takebar" id="${id}-tk" hidden>
+      <span class="tkinfo" id="${id}-tki"></span>
+      <div class="tkbtns"><button class="btn sm red" data-x="rme">▶ <span class="lg">Minha gravação</span><span class="sh">Eu</span></button><button class="btn sm" data-x="rok">▶ <span class="lg">Versão certa</span><span class="sh">Certo</span></button><button class="btn sm" data-x="rboth">▶ <span class="lg">As duas juntas</span><span class="sh">Juntas</span></button>
+      <label class="tkbal">eu <input type="range" min="0" max="100" value="50" id="${id}-bal" aria-label="Equilíbrio entre a sua gravação e a versão certa"> certo</label>
+      <button class="btn sm" data-x="dl" aria-label="Baixar a gravação (WAV)">⬇<span class="lg"> Baixar</span></button><button class="btn sm" data-x="takes" id="${id}-tkn" aria-expanded="false" aria-controls="${id}-tkl">Gravações</button></div>
+    </div>
+  </div>
+  <div class="takelist" id="${id}-tkl" hidden></div>
+  ${resHtml}
+  <div class="paper"><div class="abc ftap" id="${id}-abc"></div></div>
+  <p class="tphint">Toque numa <b>nota</b> para ver o dedilhado. Toque no <b>espaço de um compasso</b> (ou no número dele) para começar dali, a qualquer momento: tocando, ouvindo a gravação ou parado.</p>`;
+  else root.innerHTML = `
+  <div class="paper"><div class="abc${cfg.finger ? ' ftap' : ''}" id="${id}-abc"></div><div class="countin" id="${id}-cin"></div></div>${cfg.finger ? '<p class="mut fhint">Toque numa nota para ver o dedilhado e ouvir a nota.</p>' : ''}
   <div class="ctrl">
-    <div class="bpm"><button data-x="minus" aria-label="Menos BPM">−</button><div><div class="big" id="${id}-bpm">70</div><div class="mut bpml">bpm</div></div><button data-x="plus" aria-label="Mais BPM">+</button><input type="range" min="40" max="180" id="${id}-rng" aria-label="Andamento"></div>
+    ${bpmHtml}
     <div class="row">${cfg.count !== false ? `<label class="toggle"><input type="checkbox" id="${id}-cnt"> Mostrar contagem</label>` : ''}${cfg.test ? `<label class="toggle"><input type="checkbox" id="${id}-clk"> Clique durante o teste</label>` : ''}${cfg.soundChoice ? `<label class="toggle"><input type="checkbox" id="${id}-sax"> Som de sax</label>` : ''}${cfg.test ? `<label class="toggle micsw"><input type="checkbox" id="${id}-mic"> ${MIC_ICON} Testar com microfone</label>` : ''}${cfg.pitchPick ? `<label class="f pnote">Tocar na nota <select id="${id}-pn">${PICK_NOTES}</select></label>` : ''}</div>
   </div>
-  <div class="row" style="margin-top:12px"><button class="btn" data-x="listen">${PLAY} Ouvir</button>${cfg.along !== false ? '<button class="btn" data-x="along">Contar junto</button>' : ''}${cfg.test ? '<button class="btn red" data-x="test">● Teste de precisão</button>' : ''}${cfg.transport ? '<button class="btn" data-x="pause" hidden>❚❚ Pausar</button>' : ''}<button class="btn" data-x="stop" hidden>${STOP} Parar</button></div>
-  ${cfg.test ? `<div class="miclive" id="${id}-ml" hidden><span class="lv"><i></i></span><b class="nt">—</b><span class="st">o microfone está ouvindo: toque o trecho no sax</span></div><button class="tap" id="${id}-tap">Toque aqui no ritmo (ou barra de espaço)</button>
-  <div class="result" id="${id}-res"><h3 style="margin-top:6px">resultado</h3>
-    <div class="rstats"><div class="stat mstat" hidden><div class="big" id="${id}-score"></div><div class="mut">nota final (0 a 100)</div></div><div class="stat mstat" hidden><div class="big" id="${id}-pp"></div><div class="mut">notas certas</div></div><div class="stat"><div class="big" id="${id}-pct"></div><div class="mut" id="${id}-pctl">na mosca (até 35 ms)</div></div><div class="stat"><div class="big" id="${id}-mean"></div><div class="mut" id="${id}-meanl">tendência média</div></div><div class="stat"><div class="big" id="${id}-mae"></div><div class="mut">erro médio</div></div></div>
-    <div class="legend"><span><i style="background:#111"></i>na mosca</span><span><i style="background:#b77900"></i><em id="${id}-nearl">perto (até 70 ms)</em></span><span class="mstat" hidden><i style="background:#7c3aed;border-radius:2px"></i>nota errada</span><span><i style="background:#1d4ed8"></i>adiantou</span><span><i style="background:#e2231a"></i>atrasou</span><span><i style="background:#9a9a9a"></i>faltou</span><span><i style="border:2px solid #e2231a;width:8px;height:8px"></i>toque a mais</span></div>
-    <div class="bmap" id="${id}-bmap" hidden><h4>onde você acertou e onde errou</h4><div class="bars" id="${id}-bars"></div><p class="mut bhint" id="${id}-bhint"></p><ul class="bwhere" id="${id}-where"></ul></div>
-    <div class="fig" style="min-height:130px;margin-top:8px"><svg id="${id}-tl" role="img" aria-label="Linha do tempo: cada toque comparado com a nota escrita"></svg></div><p class="mut" style="font-size:14px;margin-top:2px">Traço = nota escrita; bolinha = seu toque. Bolinha à esquerda do traço = adiantou; à direita = atrasou.</p>
-    <ul class="tips" id="${id}-tips"></ul><p id="${id}-next" style="font-weight:600;font-size:18px"></p></div>` : ''}`;
-  const E = { cfg, sc: null, bpm: cfg.bpm || 70, root };
+  <div class="row" style="margin-top:12px"><button class="btn" data-x="listen">${PLAY} Ouvir</button>${cfg.along !== false ? '<button class="btn" data-x="along">Contar junto</button>' : ''}${cfg.test ? '<button class="btn red" data-x="test">● Teste de precisão</button>' : ''}<button class="btn" data-x="stop" hidden>${STOP} Parar</button></div>
+  ${cfg.test ? micHtml.replace('o microfone está ouvindo e gravando: toque junto com o cursor', 'o microfone está ouvindo: toque o trecho no sax') + `<button class="tap" id="${id}-tap">Toque aqui no ritmo (ou barra de espaço)</button>` + resHtml : ''}`;
+  const E = { cfg, sc: null, bpm: cfg.bpm || 70, root, take: null };
   const q = s => root.querySelector(s);
+  const box = q('#' + id + '-abc'), paper = q('.paper');
+  const RCLS = ['r-ok', 'r-near', 'r-early', 'r-late', 'r-miss', 'r-wrong'];
+  E.ph = cfg.transport ? makePlayhead(paper, box) : null;
+  const followTop = () => { const pb = q('#' + id + '-pbar'); return pb ? Math.max(0, pb.getBoundingClientRect().bottom) : 90; };
   const fingerOf = n => { // dedilhado da nota tocada
     const evs = E.sc.evs; let i = evs.findIndex(x => x.els.some(el => el === n || el.contains(n) || n.contains(el)));
     if (i < 0) return false; while (i > 0 && evs[i].tieCont) i--;
     const p = evs[i].pitches[0]; if (!p) return false; Finger.pop(p.p); return true;
   };
-  if (cfg.finger || cfg.transport) q('#' + id + '-abc').addEventListener('click', ev => {
+  if (cfg.finger || cfg.transport) box.addEventListener('click', ev => {
     if (!E.sc || !E.sc.evs) return;
-    const box = q('#' + id + '-abc');
     if (!cfg.transport) { const n = nearNote(box, ev, '.abcjs-note', 28); if (n) fingerOf(n); return; }
     // em cima da nota (cabeça, haste ou acidente): dedilhado
     let n = ev.target.closest && ev.target.closest('.abcjs-note'); if (n && !box.contains(n)) n = null;
     if (!n) for (const h of box.querySelectorAll('.abcjs-notehead')) { const r = h.getBoundingClientRect(); if (ev.clientX >= r.left - 6 && ev.clientX <= r.right + 6 && ev.clientY >= r.top - 6 && ev.clientY <= r.bottom + 6) { n = h.closest('.abcjs-note'); break; } }
     if (n && cfg.finger && fingerOf(n)) return;
     // no espaço do compasso: o início vai para lá (e, se estiver tocando, pula para lá)
-    const bar = barAt(box, ev, E.sc.pmap); if (!bar) return;
-    E.setStart(bar);
-    if (E.running && (E.mode === 'listen' || E.mode === 'along')) { Player.stop(true); E.running = false; run(E.mode); }
+    const bar = barAt(box, ev, E.sc.pmap); if (bar) E.seek(bar);
   });
-  // início (marcador): compasso impresso onde o Ouvir / Contar junto / Teste começam
+  if (cfg.transport) paper.addEventListener('click', ev => { const t = ev.target.closest && ev.target.closest('.bnum'); if (t && E.sc) E.seek(Number(t.textContent) || 1); });
+  // vai para o compasso n: marca o início e, se estiver tocando ou ouvindo a gravação, pula para lá
+  E.seek = n => {
+    const wasRun = E.running, mode = E.mode, cur = Player.run ? (AE.heardNow() - Player.run.tS) / Player.run.spb : 0, base = Player.run && Player.run.sc ? Player.run.sc.startBeat || 0 : 0;
+    E.setStart(n);
+    if (!wasRun) return;
+    if (mode === 'replay') { replay(E.rwho, { pn: n, after: base + Math.max(0, cur) }); return; }
+    if (mode === 'listen' || mode === 'along') { Player.stop(true); E.running = false; run(mode, { seek: true }); return; }
+    if (mode === 'test') toast(`O treino continua. O próximo começa no compasso ${n}.`, 3500);
+  };
+  // início (marcador): compasso impresso onde o Ouvir / Treinar / a gravação começam
   E.start = () => cfg.getStart ? Math.max(1, Number(cfg.getStart()) || 1) : 1;
-  E.setStart = n => { if (!cfg.transport) return; cfg.setStart(Math.max(1, Math.round(n) || 1)); E.paused = false; E.paintMark(); paintTp(); };
+  E.setStart = n => { if (!cfg.transport) return; cfg.setStart(Math.max(1, Math.round(n) || 1)); E.paused = false; E.resumeAt = null; E.rpos = null; E.paintMark(); paintTp(); };
   E.refreshStart = () => { E.paintMark(); paintTp(); };
   const paintTp = () => {
     if (!cfg.transport) return;
     const n = E.start();
-    q('#' + id + '-tpi').textContent = n > 1 ? `▶ Começa no compasso ${n}` : '▶ Começa do início';
+    q('#' + id + '-tpi').innerHTML = n > 1 ? `<span class="lg">Começa no compasso </span><span class="sh">Compasso </span>${n}` : '<span class="lg">Começa do início</span><span class="sh">Do início</span>';
     q('#' + id + '-rw').hidden = n <= 1;
-    const l = btn('listen'); if (l) l.innerHTML = `${PLAY} ${E.paused ? 'Continuar' : 'Ouvir'}`;
+    const l = btn('listen'); if (l) l.innerHTML = `${PLAY} ${E.paused && E.pmode === 'listen' ? 'Continuar' : 'Ouvir'}`;
   };
   E.paintMark = () => {
-    const paper = q('.paper'); let mk = paper.querySelector('.startmk');
-    if (cfg.transport && E.sc) drawBarNums(q('#' + id + '-abc'), paper, E.sc.pmap);
-    const n = E.start(), svg = q('#' + id + '-abc'), pm = (E.sc && E.sc.pmap) || [];
+    let mk = paper.querySelector('.startmk');
+    if (cfg.transport && E.sc) drawBarNums(box, paper, E.sc.pmap);
+    if (E.ph) E.ph.reset();
+    const n = E.start(), svg = box, pm = (E.sc && E.sc.pmap) || [];
     let mm = n - 1; if (pm.length) { mm = -1; for (let j = 0; j < pm.length; j++) if (pm[j] <= n) mm = j; }
     const els = !cfg.transport || n <= 1 ? [] : [...svg.querySelectorAll('.abcjs-mm' + mm)].filter(e => /abcjs-(note|rest)/.test(e.getAttribute('class') || ''));
     if (!els.length) { if (mk) mk.remove(); return; }
@@ -3860,48 +4228,64 @@ function makeEx(root, cfg) {
     if (!mk) { mk = document.createElement('div'); mk.className = 'startmk'; mk.innerHTML = '<span>início</span>'; paper.appendChild(mk); }
     Object.assign(mk.style, { left: (x0 - pr.left) + 'px', top: (sb.top - pr.top - 12) + 'px', width: Math.max(16, x1 - x0) + 'px', height: (sb.bottom - sb.top + 24) + 'px' });
   };
-  if (cfg.transport) { const ro = new ResizeObserver(() => E.paintMark()); ro.observe(q('#' + id + '-abc')); }
-  const cnt = q('#' + id + '-cnt'), clk = q('#' + id + '-clk'), sax = q('#' + id + '-sax'), mic = q('#' + id + '-mic'), pn = q('#' + id + '-pn');
+  if (cfg.transport) { const ro = new ResizeObserver(() => E.paintMark()); ro.observe(box); }
+  const cnt = q('#' + id + '-cnt'), clk = q('#' + id + '-clk'), clkl = q('#' + id + '-clkl'), sax = q('#' + id + '-sax'), mic = q('#' + id + '-mic'), pn = q('#' + id + '-pn');
   if (mic) { mic.checked = Mic.supported() && State.dev.useMic !== false; mic.disabled = !Mic.supported(); if (!Mic.supported()) mic.closest('label').title = Mic.why(); mic.onchange = () => { State.dev.useMic = mic.checked; State.saveDev(); paintMic(); }; }
   if (pn) { pn.value = String(State.dev.rtNote == null ? 67 : State.dev.rtNote); pn.onchange = () => { State.dev.rtNote = pn.value === 'any' ? 'any' : Number(pn.value); State.saveDev(); }; }
   const useMic = () => !!(mic && mic.checked && Mic.supported());
-  const paintMic = () => { const t = q('#' + id + '-tap'); if (t) t.hidden = useMic(); const m = q('#' + id + '-ml'); if (m) m.hidden = !useMic(); };
+  const paintMic = () => { const t = q('#' + id + '-tap'); if (t && !cfg.transport) t.hidden = useMic(); const m = q('#' + id + '-ml'); if (m) m.hidden = cfg.transport ? !(E.running && E.mode === 'test' && useMic()) : !useMic(); };
   paintMic();
   E.want = () => { if (!pn) return cfg.want ? cfg.want() : undefined; const v = pn.value; return v === 'any' ? (() => null) : (() => Number(v)); };
   if (cnt) cnt.checked = State.dev.count;
   if (clk) clk.checked = State.dev.click;
+  if (clkl) clkl.checked = !!State.dev.clickListen;
   if (sax) sax.checked = State.dev.sax;
   E.setBpm = v => { E.bpm = clamp(Math.round(v), 40, 200); q('#' + id + '-bpm').textContent = E.bpm; q('#' + id + '-rng').value = E.bpm; if (cfg.onBpm) cfg.onBpm(E.bpm); };
   E.draw = () => {
     const show = cnt ? cnt.checked : false;
     const pl = typeof cfg.perLine === 'function' ? cfg.perLine() : cfg.perLine, pn = typeof cfg.perLineN === 'function' ? cfg.perLineN() : cfg.perLineN;
-    E.sc = Score.render(q('#' + id + '-abc'), cfg.abc(show), { vt: cfg.vt ? cfg.vt() : 0, perLine: pl, perLineN: pn, lines: cfg.lines });
+    E.sc = Score.render(box, cfg.abc(show), { vt: cfg.vt ? cfg.vt() : 0, perLine: pl, perLineN: pn, lines: cfg.lines });
     const r = q('#' + id + '-res'); if (r) r.classList.remove('on');
     if (cfg.transport) { E.paintMark(); paintTp(); }
   };
   const btn = x => q(`[data-x="${x}"]`);
-  const busy = on => { E.running = on; for (const x of ['listen', 'along', 'test']) { const b = btn(x); if (b) b.hidden = on; } btn('stop').hidden = !on; const pz = btn('pause'); if (pz) pz.hidden = !(on && E.mode !== 'test'); const t = q('#' + id + '-tap'); if (t) t.classList.toggle('live', on && E.mode === 'test'); };
-  const run = async mode => {
+  const busy = on => {
+    E.running = on;
+    for (const x of ['listen', 'along', 'test']) { const b = btn(x); if (b) b.hidden = on; }
+    btn('stop').hidden = !on;
+    const pz = btn('pause'); if (pz) pz.hidden = !(on && E.mode !== 'test');
+    const t = q('#' + id + '-tap'); if (t) { t.classList.toggle('live', on && E.mode === 'test'); if (cfg.transport) t.hidden = !(on && E.mode === 'test' && !useMic()); }
+    if (cfg.transport) { root.classList.toggle('playing', on); paintMic(); paintTake(); }
+  };
+  E.clearMarks = () => { if (E.sc) Score.clear(E.sc, RCLS); };
+  const run = async (mode, o = {}) => {
     if (!E.sc || !E.sc.evs.length) return;
+    const resume = !!(E.paused && E.resumeAt && E.resumeAt.pn === E.start() && E.pmode === mode);
     E.mode = mode; E.paused = false; paintTp();
-    Score.clear(E.sc, ['r-ok', 'r-near', 'r-early', 'r-late', 'r-miss', 'r-wrong']);
+    if (mode === 'test' || !cfg.transport) E.clearMarks();
     const r = q('#' + id + '-res'); if (r && mode === 'test') r.classList.remove('on');
     const bpb = cfg.bpb ? cfg.bpb() : 2;
     const withMic = mode === 'test' && useMic();
     if (withMic) { try { await Mic.start(); } catch (e) { toast(e.message); return; } }
     busy(true);
     const cin = q('#' + id + '-cin');
+    const sc = resume ? Score.sliceFrom(E.sc, E.resumeAt.beat) : cfg.trim ? cfg.trim(E.sc) : E.sc;
+    E.trimmed = sc; E.resumeAt = null;
+    if (cfg.trimmed) cfg.trimmed(sc);
+    const countIn = (o.seek || resume) && mode === 'listen' ? 0 : mode === 'listen' && cfg.transport ? bpb : bpb === 2 ? 4 : bpb;
+    const rec = withMic && cfg.record;
+    if (rec) Rec.start();
     try {
-      const sc = cfg.trim ? cfg.trim(E.sc) : E.sc;
       await Player.play(sc, {
-        bpm: E.bpm, bpb, countIn: bpb === 2 ? 4 : bpb, mode, click: mode === 'test' ? (clk ? clk.checked : true) : mode === 'along' || (cfg.clickListen !== false), sound: (sax && sax.checked) || cfg.sound === 'sax' ? 'sax' : 'wood',
-        tick: withMic, mic: withMic, follow: cfg.follow, ...(cfg.playOpts ? cfg.playOpts(mode, withMic) : {}),
+        bpm: E.bpm, bpb, countIn, preroll: countIn ? 0 : 0.1, mode,
+        click: mode === 'test' ? (clk ? clk.checked : true) : mode === 'along' || (clkl ? clkl.checked : cfg.clickListen !== false), sound: (sax && sax.checked) || cfg.sound === 'sax' ? 'sax' : 'wood',
+        tick: withMic, mic: withMic, follow: cfg.follow, followTop: cfg.transport ? followTop : null, playhead: E.ph, ...(cfg.playOpts ? cfg.playOpts(mode, withMic) : {}),
         onCount: n => { cin.classList.toggle('on', n > 0); if (n > 0) cin.textContent = n; if (withMic) liveMic(); },
         onTap: () => { const t = q('#' + id + '-tap'); if (t) { t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 90); } },
-        onEnd: rr => { cin.classList.remove('on'); busy(false); if (mode === 'test') { if (rr.mic) setTimeout(() => E.resultMic(rr), 260); else E.result(rr); } },
-        onStop: () => { cin.classList.remove('on'); busy(false); }
+        onEnd: rr => { cin.classList.remove('on'); busy(false); if (mode === 'test') { if (rr.mic) setTimeout(() => E.resultMic(rr), 260); else E.result(rr); } else if (cfg.transport && !E.paused) paintTp(); },
+        onStop: rr => { cin.classList.remove('on'); busy(false); if (mode === 'test' && rr && rr.mic) E.partial(rr); else if (rec) Rec.stop(); }
       });
-    } catch (e) { busy(false); toast(e.message || 'Áudio indisponível.'); }
+    } catch (e) { if (rec) Rec.stop(); busy(false); toast(e.message || 'Áudio indisponível.'); }
   };
   const liveMic = () => {
     const box = q('#' + id + '-ml'), fr = Mic.lastFr; if (!box || !fr) return;
@@ -3910,33 +4294,146 @@ function makeEx(root, cfg) {
     else if (!(Mic.T && Mic.T.cur)) box.querySelector('.nt').textContent = '—';
   };
   const show = (sel, on) => root.querySelectorAll(sel).forEach(x => x.hidden = !on);
-  E.resultMic = rr => {
+  const clsOf = x => x.err === null ? 'r-miss' : x.pOk === false ? 'r-wrong' : Math.abs(x.err) <= MIC_OK ? 'r-ok' : Math.abs(x.err) <= MIC_NEAR ? 'r-near' : x.err < 0 ? 'r-early' : 'r-late';
+  E.resultMic = (rr, partial) => {
     const heard = Mic.notes(rr.t0 - 0.3, rr.end + 0.6);
     const a = analyzeMic(rr, heard, { lat: Mic.latency(), off: Mic.off(), want: E.want() });
-    a.res.forEach(x => {
-      const cls = x.err === null ? 'r-miss' : x.pOk === false ? 'r-wrong' : Math.abs(x.err) <= MIC_OK ? 'r-ok' : Math.abs(x.err) <= MIC_NEAR ? 'r-near' : x.err < 0 ? 'r-early' : 'r-late';
-      for (const el of x.ev.els) el.classList.add(cls);
-    });
+    const marks = new Map();
+    a.res.forEach(x => { const c = clsOf(x); marks.set(x.ev, c); for (const el of x.ev.els) el.classList.add(c); });
     show('.mstat', true);
     q('#' + id + '-score').textContent = a.score;
     q('#' + id + '-pp').textContent = a.pitchPct == null ? 'livre' : a.pitchPct + '%';
     q('#' + id + '-pct').textContent = a.pct + '%';
     q('#' + id + '-pctl').textContent = `no tempo (até ${MIC_OK} ms)`;
     q('#' + id + '-nearl').textContent = `perto (até ${MIC_NEAR} ms)`;
+    const rp = q('#' + id + '-rpart'); if (rp) { const last = a.bars.length ? a.bars[a.bars.length - 1] : null; rp.hidden = !partial; rp.textContent = partial && last ? `Você parou no compasso ${last.lbl}: a nota vale até ali.` : ''; }
     E.paintBars(a);
+    E.paintStats(a);
+    if (cfg.record) E.makeTake(rr, a, marks, partial);
+  };
+  // parou no meio do treino: confere até onde tocou e guarda a gravação desse pedaço
+  E.partial = rr => {
+    const now = AE.heardNow(), played = (now - rr.tS) / rr.spb;
+    const evs = rr.sc.evs.filter(e => e.beat < played - 0.05);
+    if (played < 0.5 || evs.filter(e => e.pitches.length).length < 2) { Rec.stop(); return; }
+    const sc2 = { ...rr.sc, evs, total: Math.min(rr.sc.total, played), meas: (rr.sc.meas || []).filter(m => m.beat < played) };
+    setTimeout(() => E.resultMic({ ...rr, sc: sc2, end: Math.min(rr.end, now), until: played, full: rr.sc }, true), 260);
+  };
+  // ---------- gravação do treino: ouvir de novo, comparar com a versão certa, baixar ----------
+  E.makeTake = (rr, a, marks, partial) => {
+    const t = Rec.build(Rec.stop()); if (!t) return;
+    const full = rr.full || rr.sc, lat = Mic.latency();
+    const T = {
+      id: 'tk' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), at: Date.now(), bpm: rr.o.bpm,
+      from: full.evs.length ? (full.evs[0].pn || 1) : 1, startBeat: full.startBeat || 0, total: full.total, nEv: full.evs.length, dur: t.pcm.length / t.sr,
+      until: partial ? rr.sc.total : full.total, at0: rr.tS + lat - t.f0 / t.srIn, sr: t.sr, pcm: t.pcm,
+      score: a.score, pp: a.pitchPct, pct: a.pct, upto: partial && a.bars.length ? a.bars[a.bars.length - 1].lbl : null, nBars: a.bars.length,
+      cls: full.evs.map(e => (marks.get(e) || '').replace('r-', '')).join(',')
+    };
+    E.useTake(T);
+    if (cfg.takes) cfg.takes.save(T).then(() => paintTake()).catch(e => toast('A gravação toca aqui, mas não coube no armazenamento do navegador: ' + (e && e.message ? e.message : 'sem espaço') + '.', 6000));
+  };
+  // linha do tempo da gravação, refeita com a partitura de agora (os elementos desenhados mudam quando a partitura é redesenhada)
+  const takeSc = T => T.startBeat > 0 ? Score.sliceFrom(E.sc, T.startBeat) : { ...E.sc, startBeat: 0 };
+  E.useTake = T => {
+    E.take = T; E.rpos = null;
+    const sc = takeSc(T); T.stale = !!(T.nEv && sc.evs.length !== T.nEv);
+    paintTake();
+  };
+  E.paintTakeMarks = T => {
+    E.clearMarks(); if (!T || !T.cls || T.stale) return;
+    const sc = takeSc(T), cs = T.cls.split(',');
+    sc.evs.forEach((e, i) => { const c = cs[i]; if (c) for (const el of e.els) el.classList.add('r-' + c); });
+  };
+  const fmtWhen = t => { const d = new Date(t), now = new Date(), hm = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); return d.toDateString() === now.toDateString() ? `hoje, ${hm}` : `${d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}, ${hm}`; };
+  const fmtDur = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  const paintTake = () => {
+    const bar = q('#' + id + '-tk'); if (!bar) return;
+    const T = E.take; bar.hidden = !T; if (!T) return;
+    q('#' + id + '-tki').innerHTML = `<b>Sua gravação</b> <span>${esc(fmtWhen(T.at))} · ♩=${T.bpm}${T.score != null ? ` · nota ${T.score}` : ''} · ${T.upto ? `do compasso ${T.from} até o ${T.upto}` : `desde o compasso ${T.from}`} · ${fmtDur(T.pcm ? Rec.dur(T) : T.dur || 0)}</span>${T.stale ? ' <em class="warn">as notas mudaram depois desta gravação: o cursor pode não bater</em>' : ''}`;
+    for (const k of ['rme', 'rok', 'rboth']) { const b = btn(k); if (b) b.classList.toggle('on', !!(E.running && E.mode === 'replay' && E.rwho === k)); }
+    const n = q('#' + id + '-tkn'); if (n && cfg.takes) n.textContent = E.nTakes ? `Gravações (${E.nTakes})` : 'Gravações';
+  };
+  const mixOf = who => { const v = Number(q('#' + id + '-bal').value) / 100; return who === 'rboth' ? { syn: 0.85 * Math.min(1, v * 2), rec: Math.min(1, (1 - v) * 2) } : { syn: 0.85, rec: 1 }; };
+  const barBeat = (sc, n, after) => { const ms = sc.meas || []; let c = ms.filter(m => m.pn === n); if (!c.length) c = ms.filter(m => m.pn >= n).slice(0, 1); if (!c.length) return null; return ((after != null ? c.find(m => m.beat >= after - 0.01) : null) || c[0]).beat; };
+  const replay = async (who, o = {}) => {
+    let T = E.take; if (!T) return;
+    if (!T.pcm && cfg.takes) { try { T = Object.assign(T, await cfg.takes.load(T.id)); } catch (e) { toast('Não consegui abrir esta gravação.'); return; } }
+    if (!T.pcm) return;
+    await AE.ensure();
+    if (!T.buf) T.buf = Rec.buffer(T);
+    const full = takeSc(T), spb = 60 / T.bpm;
+    let b0 = 0;
+    if (o.beat != null) b0 = o.beat;
+    else if (o.pn != null) b0 = barBeat(full, o.pn, o.after != null ? o.after - (full.startBeat || 0) : null) || 0;
+    else if (E.rpos && E.rpos.pn === E.start()) b0 = E.rpos.beat;
+    else { const s = E.start(); b0 = s > T.from ? barBeat(full, s) || 0 : 0; }
+    const lim = Math.min(T.until != null ? T.until : full.total, o.until != null ? o.until : 1e9);
+    if (b0 >= lim - 0.05) b0 = 0;
+    E.rpos = null;
+    const sc = b0 > 0 ? Score.sliceFrom(full, b0) : full;
+    E.paintTakeMarks(T);
+    Player.stop(true);
+    E.mode = 'replay'; E.rwho = who; E.paused = false; paintTp(); busy(true);
+    const po = cfg.playOpts ? cfg.playOpts('listen', false) : {}, mx = mixOf(who);
+    try {
+      await Player.play(sc, {
+        bpm: T.bpm, countIn: 0, preroll: who === 'rok' ? 0.1 : 0.3, mode: 'listen', self: who !== 'rme', click: false, follow: true, followTop, playhead: E.ph,
+        timbre: po.timbre, soundOff: po.soundOff, vol: po.vol, sound: 'sax', until: lim - b0, synVol: mx.syn,
+        rec: who !== 'rok' ? { buf: T.buf, at: T.at0 + b0 * spb, vol: mx.rec } : null,
+        onEnd: () => { busy(false); }, onStop: () => { busy(false); }
+      });
+    } catch (e) { busy(false); toast(e.message || 'Áudio indisponível.'); }
+  };
+  E.replay = replay;
+  const listTakes = async () => {
+    const box = q('#' + id + '-tkl'); if (!box || !cfg.takes) return;
+    let list = []; try { list = await cfg.takes.list(); } catch (e) { }
+    E.nTakes = list.length; paintTake();
+    box.innerHTML = list.length ? `<p class="mut">Ficam guardadas as ${cfg.takes.max} gravações mais recentes desta parte, neste navegador.</p><ul>${list.map(t => `<li${E.take && E.take.id === t.id ? ' class="cur"' : ''}><span>${esc(fmtWhen(t.at))} · ♩=${t.bpm}${t.score != null ? ` · nota <b>${t.score}</b>` : ''} · ${t.upto ? `do compasso ${t.from} até o ${t.upto}` : `desde o compasso ${t.from}`} · ${fmtDur(t.dur || 0)}</span><span class="sp"></span><button class="btn sm" data-tk="${esc(t.id)}" data-tka="play">▶ Ouvir</button><button class="btn sm" data-tk="${esc(t.id)}" data-tka="del" aria-label="Apagar a gravação de ${esc(fmtWhen(t.at))}">Apagar</button></li>`).join('')}</ul>` : '<p class="mut">Nenhuma gravação guardada ainda. Toque em Treinar com o microfone ligado: o treino fica gravado.</p>';
+  };
+  E.loadLatest = async () => { if (!cfg.takes) return; try { const list = await cfg.takes.list(); E.nTakes = list.length; if (list.length && !E.take) E.useTake(list[0]); else paintTake(); } catch (e) { } };
+  const download = async () => {
+    let T = E.take; if (!T) return;
+    if (!T.pcm && cfg.takes) { try { T = Object.assign(T, await cfg.takes.load(T.id)); } catch (e) { toast('Não consegui abrir esta gravação.'); return; } }
+    const d = new Date(T.at), stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}_${String(d.getHours()).padStart(2, '0')}h${String(d.getMinutes()).padStart(2, '0')}`;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(Rec.wav(T)); a.download = `${(cfg.takeName ? cfg.takeName() : 'treino').replace(/[^\p{L}\p{N} _-]+/gu, '').trim().replace(/\s+/g, '-') || 'treino'}_${stamp}.wav`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+  E.result = rr => {
+    const a = analyze(rr, State.dev.calib);
+    a.res.forEach(x => { const cls = x.err === null ? 'r-miss' : Math.abs(x.err) <= 35 ? 'r-ok' : Math.abs(x.err) <= 70 ? 'r-near' : x.err < 0 ? 'r-early' : 'r-late'; for (const el of x.ev.els) el.classList.add(cls); });
+    show('.mstat', false); E.paintBars(null);
+    const rp = q('#' + id + '-rpart'); if (rp) rp.hidden = true;
+    q('#' + id + '-pctl').textContent = 'na mosca (até 35 ms)'; q('#' + id + '-nearl').textContent = 'perto (até 70 ms)';
+    q('#' + id + '-pct').textContent = a.pct + '%';
     E.paintStats(a);
   };
   // compasso a compasso: onde acertou e onde errou
   E.paintBars = a => {
     const bm = q('#' + id + '-bmap'); if (!bm) return;
     bm.hidden = !(a && a.bars && a.bars.length); if (bm.hidden) return;
-    const tag = cfg.onBar ? 'button' : 'span';
+    const act = cfg.transport || cfg.onBar, tag = act ? 'button' : 'span';
     const tip = B => `Compasso ${B.lbl}: ${B.txt || (B.st === 'near' ? 'quase no tempo' : 'nota e tempo certos')}`;
-    q('#' + id + '-bars').innerHTML = a.bars.map(B => `<${tag} class="bc st-${B.st}"${cfg.onBar ? ` data-bar="${B.n}"` : ''} title="${esc(tip(B))}" aria-label="${esc(tip(B))}">${B.n}${B.pass > 1 ? `<small>${B.pass}ª</small>` : ''}</${tag}>`).join('');
-    q('#' + id + '-bhint').textContent = cfg.onBar ? 'Toque num compasso para treinar a partir dele.' : '';
+    E.lastBars = a.bars;
+    q('#' + id + '-bars').innerHTML = a.bars.map((B, i) => `<${tag} class="bc st-${B.st}"${act ? ` data-bar="${B.n}" data-bi="${i}"` : ''} title="${esc(tip(B))}" aria-label="${esc(tip(B))}">${B.n}${B.pass > 1 ? `<small>${B.pass}ª</small>` : ''}</${tag}>`).join('');
+    const ba = q('#' + id + '-bact'); if (ba) ba.hidden = true;
+    q('#' + id + '-bhint').textContent = cfg.transport ? 'Toque num compasso para ouvir a sua gravação e a versão certa só daquele trecho.' : cfg.onBar ? 'Toque num compasso para treinar a partir dele.' : '';
     const bad = a.where.bad;
     q('#' + id + '-where').innerHTML = (bad.length ? bad.slice(0, 14).map(B => `<li class="st-${B.st}"><b>Compasso ${esc(B.lbl)}</b>: ${esc(B.txt)}.</li>`).join('') + (bad.length > 14 ? `<li>…e mais ${bad.length - 14} compassos com erro.</li>` : '') : '<li class="st-ok"><b>Nenhum compasso com erro.</b></li>')
       + (a.where.ok ? `<li class="st-ok">${esc(a.where.ok)}</li>` : '') + (a.where.near ? `<li class="st-near">${esc(a.where.near)}</li>` : '');
+  };
+  // um compasso do resultado: ouvir a gravação e a versão certa só dele
+  const barAction = i => {
+    const B = E.lastBars && E.lastBars[i], ba = q('#' + id + '-bact'); if (!B || !ba) return;
+    for (const c of q('#' + id + '-bars').children) c.classList.toggle('sel', c.dataset.bi === String(i));
+    ba.hidden = false; ba.dataset.bi = i;
+    ba.innerHTML = `<b>Compasso ${esc(B.lbl)}</b>${B.txt ? `: ${esc(B.txt)}` : ''}<span class="sp"></span>${E.take && !E.take.stale ? '<button class="btn sm red" data-ba="rme">▶ Minha gravação</button><button class="btn sm" data-ba="rok">▶ Versão certa</button><button class="btn sm" data-ba="rboth">▶ As duas</button>' : ''}<button class="btn sm" data-ba="train">Treinar daqui</button>`;
+  };
+  const playBar = who => {
+    const ba = q('#' + id + '-bact'), B = E.lastBars && E.lastBars[Number(ba.dataset.bi)], T = E.take; if (!B || !T) return;
+    const full = takeSc(T), m = (full.meas || []).find(x => x.bar === B.key); if (!m) return;
+    replay(who, { beat: Math.max(0, m.beat), until: m.beat + m.dur + 0.25 });
   };
   E.paintStats = a => {
     q('#' + id + '-mean').textContent = (a.mean > 0 ? '+' : '') + a.mean + ' ms';
@@ -3947,38 +4444,52 @@ function makeEx(root, cfg) {
     const r = q('#' + id + '-res'); r.classList.add('on');
     drawTimeline(q('#' + id + '-tl'), a);
     if (cfg.onResult && (a.taps.length || a.mic)) cfg.onResult(a, E.bpm);
-    r.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  };
-  E.result = rr => {
-    const a = analyze(rr, State.dev.calib);
-    a.res.forEach(x => { const cls = x.err === null ? 'r-miss' : Math.abs(x.err) <= 35 ? 'r-ok' : Math.abs(x.err) <= 70 ? 'r-near' : x.err < 0 ? 'r-early' : 'r-late'; for (const el of x.ev.els) el.classList.add(cls); });
-    show('.mstat', false); E.paintBars(null);
-    q('#' + id + '-pctl').textContent = 'na mosca (até 35 ms)'; q('#' + id + '-nearl').textContent = 'perto (até 70 ms)';
-    q('#' + id + '-pct').textContent = a.pct + '%';
-    E.paintStats(a);
+    if (cfg.transport) scrollTo({ top: Math.max(0, scrollY + r.getBoundingClientRect().top - followTop() - 10), behavior: 'smooth' });
+    else r.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
   root.addEventListener('click', e => {
-    const bb = e.target.closest('[data-bar]'); if (bb && cfg.onBar) { cfg.onBar(Number(bb.dataset.bar)); return; }
+    const tk = e.target.closest('[data-tk]');
+    if (tk) {
+      const tid = tk.dataset.tk;
+      if (tk.dataset.tka === 'del') { if (cfg.takes) cfg.takes.del(tid).then(() => { if (E.take && E.take.id === tid) { E.take = null; E.clearMarks(); } listTakes(); E.loadLatest(); }); }
+      else if (cfg.takes) cfg.takes.load(tid).then(T => { if (!T) return; E.useTake(T); listTakes(); replay('rme'); }).catch(() => toast('Não consegui abrir esta gravação.'));
+      return;
+    }
+    const bx = e.target.closest('[data-ba]');
+    if (bx) { const w = bx.dataset.ba; if (w === 'train') { const B = E.lastBars[Number(q('#' + id + '-bact').dataset.bi)]; if (B) { E.setStart(B.n); scrollTo({ top: Math.max(0, scrollY + q('.paper').getBoundingClientRect().top - followTop() - 12), behavior: 'smooth' }); toast(`O treino agora começa no compasso ${B.n}. Toque em Treinar.`, 3500); } } else playBar(w); return; }
+    const bb = e.target.closest('[data-bar]');
+    if (bb) { if (cfg.transport) barAction(Number(bb.dataset.bi)); else if (cfg.onBar) cfg.onBar(Number(bb.dataset.bar)); return; }
     const b = e.target.closest('[data-x]'); if (!b) return;
     const x = b.dataset.x;
     if (x === 'minus') E.setBpm(E.bpm - 2); else if (x === 'plus') E.setBpm(E.bpm + 2);
-    else if (x === 'stop') Player.stop();
+    else if (x === 'stop') { Player.stop(); E.rpos = null; }
     else if (x === 'rewind') E.setStart(1);
-    else if (x === 'pause') { // para e deixa o início no compasso que estava tocando
-      const r = Player.run, ev = r && r.last >= 0 ? r.sc.evs[r.last] : null;
+    else if (x === 'opts') { const o = q('#' + id + '-opts'); o.hidden = !o.hidden; b.setAttribute('aria-expanded', String(!o.hidden)); }
+    else if (x === 'reshide') q('#' + id + '-res').classList.remove('on');
+    else if (x === 'rme' || x === 'rok' || x === 'rboth') replay(x);
+    else if (x === 'dl') download();
+    else if (x === 'takes') { const l = q('#' + id + '-tkl'); l.hidden = !l.hidden; b.setAttribute('aria-expanded', String(!l.hidden)); if (!l.hidden) listTakes(); }
+    else if (x === 'pause') { // para e deixa o início no compasso que estava tocando (Continuar volta dali, na mesma passagem)
+      const r = Player.run, ev = r && r.last >= 0 ? r.sc.evs[r.last] : null, mode = E.mode;
       Player.stop();
-      if (ev) { cfg.setStart(ev.pn != null ? ev.pn : ev.bar + 1); E.paintMark(); }
-      E.paused = true; paintTp();
-      const l = btn('listen'); if (l && E.mode === 'along') { const a = btn('along'); if (a) a.focus(); } else if (l) l.focus();
+      if (ev) {
+        const n = ev.pn != null ? ev.pn : ev.bar + 1, m = ((mode === 'replay' ? takeSc(E.take) : E.sc).meas || []).find(x => x.bar === ev.bar);
+        cfg.setStart(n); E.paintMark();
+        if (mode === 'replay') E.rpos = m ? { pn: n, beat: m.beat } : null; else E.resumeAt = m ? { pn: n, beat: m.beat } : null;
+      }
+      E.paused = mode !== 'replay'; E.pmode = mode; paintTp();
+      const l = btn(mode === 'replay' ? E.rwho : mode === 'along' ? 'along' : 'listen'); if (l) l.focus();
     }
     else run(x);
   });
   q('#' + id + '-rng').oninput = e => E.setBpm(Number(e.target.value));
+  const bal = q('#' + id + '-bal'); if (bal) bal.oninput = () => { if (E.running && E.mode === 'replay' && E.rwho === 'rboth') { const m = mixOf('rboth'); Player.setMix(m.syn, m.rec); } };
   if (cnt) cnt.onchange = () => { State.dev.count = cnt.checked; State.saveDev(); E.draw(); };
   if (clk) clk.onchange = () => { State.dev.click = clk.checked; State.saveDev(); };
+  if (clkl) clkl.onchange = () => { State.dev.clickListen = clkl.checked; State.saveDev(); };
   if (sax) sax.onchange = () => { State.dev.sax = sax.checked; State.saveDev(); };
   const tap = q('#' + id + '-tap');
-  if (tap) tap.addEventListener('pointerdown', e => { e.preventDefault(); if (!Player.tap(e.timeStamp)) toast('Aperte "Teste de precisão" primeiro.'); });
+  if (tap) tap.addEventListener('pointerdown', e => { e.preventDefault(); if (!Player.tap(e.timeStamp)) toast(cfg.transport ? 'Toque em Treinar primeiro.' : 'Aperte "Teste de precisão" primeiro.'); });
   E.setBpm(E.bpm);
   if (cfg.transport) paintTp();
   return E;
@@ -4629,9 +5140,10 @@ const IDB = {
     if (this.db) return Promise.resolve(this.db);
     return new Promise((ok, no) => {
       if (!window.indexedDB) { no(new Error('Este navegador não guarda arquivos (IndexedDB indisponível).')); return; }
-      const rq = indexedDB.open('saxTenor4s', 1);
-      rq.onupgradeneeded = () => { const d = rq.result; if (!d.objectStoreNames.contains('scores')) d.createObjectStore('scores', { keyPath: 'id' }); if (!d.objectStoreNames.contains('files')) d.createObjectStore('files', { keyPath: 'id' }); };
-      rq.onsuccess = () => { this.db = rq.result; ok(this.db); };
+      const rq = indexedDB.open('saxTenor4s', 2);
+      rq.onupgradeneeded = () => { const d = rq.result; for (const n of ['scores', 'files', 'takes', 'audio']) if (!d.objectStoreNames.contains(n)) d.createObjectStore(n, { keyPath: 'id' }); };
+      rq.onblocked = () => toast('Feche as outras abas deste site e recarregue a página: o armazenamento está sendo atualizado.', 7000);
+      rq.onsuccess = () => { this.db = rq.result; this.db.onversionchange = () => { try { this.db.close(); } catch (e) { } this.db = null; }; ok(this.db); };
       rq.onerror = () => no(rq.error || new Error('Não consegui abrir o armazenamento do navegador.'));
     });
   },
@@ -4783,7 +5295,7 @@ const PT = {
     $('#pt-list').innerHTML = this.list.length ? this.list.map(s => {
       const n = s.parts ? s.parts.length : 0, last = s.hist && s.hist.length ? s.hist[s.hist.length - 1] : null;
       const st = !this.abc(s).trim() ? 'ainda sem as notas' : `${n} ${n === 1 ? 'parte' : 'partes'}`;
-      return `<button class="ptcard" data-pt="${esc(s.id)}"><b>${esc(s.title || s.fileName || 'Sem título')}</b><span>${esc(st)}</span><small>${last ? `último teste: ${last.score}` : 'sem testes ainda'}</small></button>`;
+      return `<button class="ptcard" data-pt="${esc(s.id)}"><b>${esc(s.title || s.fileName || 'Sem título')}</b><span>${esc(st)}</span><small>${last ? `último treino: nota ${last.score}` : 'sem treinos ainda'}</small></button>`;
     }).join('') : '<p class="mut">Nenhuma partitura ainda. Use o Leitor de partituras para trazer a primeira.</p>';
   },
   blank(o = {}) {
@@ -4907,7 +5419,7 @@ const PT = {
         <label class="f">Afinação <select data-k="off">${TRANSP.map(([v, n]) => `<option value="${v}"${v === m.off ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
         <button class="btn sm" data-solo="${esc(p.id)}">Só esta</button>
       </div>`;
-    }).join('') + `<div class="row"><button class="btn sm" data-all="1">Ligar todas</button><span class="mut" style="font-size:14px">Ouvir toca as partes ligadas; no teste, a sua parte fica em silêncio.</span></div>`;
+    }).join('') + `<div class="row"><button class="btn sm" data-all="1">Ligar todas</button><span class="mut" style="font-size:14px">Ouvir toca as partes ligadas; no treino, a sua parte fica em silêncio.</span></div>`;
   },
   // eventos de cada parte (fora da tela), com início no compasso escolhido
   evsOf(id) {
@@ -4916,11 +5428,23 @@ const PT = {
     if (!this.cache[key]) this.cache[key] = Score.render($('#pt-hide'), voiceAbc(this.sp, id), { lines: true });
     return this.cache[key];
   },
-  trim(sc) {
-    const from = Math.max(1, Number(this.cur.from) || 1); if (from <= 1) return sc;
-    const i = sc.evs.findIndex(e => (e.pn != null ? e.pn : e.bar + 1) >= from); if (i <= 0) return sc; // número impresso do compasso
-    const b0 = sc.evs[i].beat;
-    return { ...sc, evs: sc.evs.slice(i).map(e => ({ ...e, beat: e.beat - b0 })), total: sc.total - b0, startBeat: b0 };
+  trim(sc) { return Score.trimFrom(sc, Math.max(1, Number(this.cur.from) || 1)); }, // número impresso do compasso
+  // gravações dos treinos: as mais recentes de cada parte (o áudio fica separado, para a lista abrir rápido)
+  TAKES_MAX: 8,
+  takesApi() {
+    const songId = this.cur.id, part = this.cur.practice;
+    const meta = T => { const m = { ...T }; delete m.pcm; delete m.buf; delete m.sc; m.song = songId; m.part = part; return m; };
+    return {
+      max: this.TAKES_MAX,
+      list: async () => (await IDB.all('takes')).filter(t => t.song === songId && t.part === part).sort((a, b) => b.at - a.at),
+      load: async id => { const [m, a] = await Promise.all([IDB.get('takes', id), IDB.get('audio', id)]); return m && a ? { ...m, pcm: a.pcm, sr: a.sr } : null; },
+      save: async T => {
+        await IDB.put('audio', { id: T.id, pcm: T.pcm, sr: T.sr }); await IDB.put('takes', meta(T));
+        const old = (await IDB.all('takes')).filter(t => t.song === songId && t.part === part).sort((a, b) => b.at - a.at).slice(this.TAKES_MAX);
+        for (const t of old) { await IDB.del('takes', t.id); await IDB.del('audio', t.id); }
+      },
+      del: async id => { await IDB.del('takes', id); await IDB.del('audio', id); }
+    };
   },
   playOpts(mode, withMic) {
     const r = this.cur, me = r.practice, m = r.mixer[me] || {};
@@ -4928,7 +5452,7 @@ const PT = {
     const extra = [];
     if (acc) for (const p of r.parts) {
       if (p.id === me) continue; const x = r.mixer[p.id]; if (!x || !x.on || x.vol <= 0) continue;
-      const sc = this.evsOf(p.id), b0 = this.w && this.w.trimmed ? this.w.trimmed.startBeat || 0 : 0;
+      const sc = this.evsOf(p.id), b0 = this.trimmedSc ? this.trimmedSc.startBeat || 0 : 0;
       extra.push({ evs: sc.evs.filter(e => e.beat >= b0 - 1e-6).map(e => ({ ...e, beat: e.beat - b0 })), off: Number(x.off), timbre: x.timbre, vol: x.vol });
     }
     return { extra, self: mode === 'listen' && m.on !== false, timbre: m.timbre || 'sax', soundOff: m.off != null ? Number(m.off) : INSTR[ins()].off, vol: m.vol == null ? 0.85 : m.vol };
@@ -4937,19 +5461,20 @@ const PT = {
     const r = this.cur;
     $('#pt-ex').innerHTML = '';
     this.w = makeEx($('#pt-ex'), {
-      id: 'px', test: true, count: false, finger: true, follow: true, sound: 'sax', bpm: r.tempo || 80,
+      id: 'px', test: true, count: false, finger: true, follow: true, sound: 'sax', bpm: r.tempo || 80, record: true, takes: this.takesApi(),
+      takeName: () => `${r.title || 'treino'} ${(r.parts.find(p => p.id === r.practice) || {}).name || ''}`,
       abc: () => voiceAbc(this.sp, r.practice), bpb: () => { const m = (this.sp.head.find(l => /^M:/.test(l)) || 'M:4/4').slice(2).trim(); const n = parseInt(m, 10); return m === 'C' || m === 'C|' ? 4 : (n === 6 || n === 9 || n === 12) ? n / 3 : n || 4; },
       perLine: 4, perLineN: 2,
-      trim: sc => { const t = this.trim(sc); this.w.trimmed = t; return t; },
+      trim: sc => this.trim(sc), trimmed: sc => { this.trimmedSc = sc; },
       playOpts: (mode, withMic) => this.playOpts(mode, withMic),
       transport: true,
       getStart: () => (this.cur && this.cur.from) || 1,
       setStart: n => { if (!this.cur) return; this.cur.from = n; $('#pt-from').value = n; clearTimeout(this.svF); this.svF = setTimeout(() => this.save(), 400); },
-      onBar: n => { if (!this.cur || !this.w) return; this.w.setStart(n); toast(`Agora começa no compasso ${n}: toque em Ouvir ou em Teste de precisão.`, 4500); $('#pt-ex .paper').scrollIntoView({ behavior: 'smooth', block: 'start' }); },
       onBpm: v => { if (this.cur) { this.cur.tempo = v; clearTimeout(this.svT); this.svT = setTimeout(() => this.save(), 600); } },
       onResult: a => { r.hist = r.hist || []; r.hist.push({ d: todayIso(), bpm: this.w.bpm, part: r.practice, score: a.mic ? a.score : a.pct, pp: a.pitchPct, pct: a.pct, mic: !!a.mic }); while (r.hist.length > 200) r.hist.shift(); this.save(); this.paintHist(); }
     });
     this.w.draw();
+    this.w.loadLatest();
     // aviso de partes com número diferente de compassos (leitura duvidosa)
     const bars = r.parts.map(p => { const sc = this.evsOf(p.id); return sc.evs.length ? sc.evs[sc.evs.length - 1].bar + 1 : 0; });
     const mx = Math.max(...bars), odd = r.parts.filter((p, i) => bars[i] && bars[i] !== mx);
@@ -4958,7 +5483,7 @@ const PT = {
   },
   paintHist() {
     const r = this.cur, h = (r.hist || []).filter(x => x.part === r.practice);
-    $('#pt-hist').innerHTML = h.length ? `<div class="hist">${h.slice(-24).map(x => `<i class="${x.score >= 85 ? 'good' : ''}" style="height:${clamp(x.score, 6, 100)}%" title="${esc(x.d)} · ♩=${x.bpm} · nota ${x.score}"></i>`).join('')}</div><p class="mut" style="font-size:14px">${h.length} ${h.length === 1 ? 'teste' : 'testes'} nesta parte · último: nota ${h[h.length - 1].score} a ♩=${h[h.length - 1].bpm}.</p>` : '<p class="mut">Nenhum teste nesta parte ainda.</p>';
+    $('#pt-hist').innerHTML = h.length ? `<div class="hist">${h.slice(-24).map(x => `<i class="${x.score >= 85 ? 'good' : ''}" style="height:${clamp(x.score, 6, 100)}%" title="${esc(x.d)} · ♩=${x.bpm} · nota ${x.score}"></i>`).join('')}</div><p class="mut" style="font-size:14px">${h.length} ${h.length === 1 ? 'treino' : 'treinos'} nesta parte · último: nota ${h[h.length - 1].score} a ♩=${h[h.length - 1].bpm}.</p>` : '<p class="mut">Nenhum treino nesta parte ainda.</p>';
   },
   async showPdf(force) {
     const box = $('#pt-pdfv'), r = this.cur;
@@ -5046,7 +5571,7 @@ function hashImport() {
 }
 
 /* ================= INÍCIO ================= */
-if (/[?&]debug/.test(location.search)) window.__sax = { pitchMap, Player, AE, Groove, State, RT, Pulse, analyze, Score, SESSIONS, BLOCKS, LONGAS, exAbc, toggleIx, IX_OPEN, RENDER, App, TV, Finger, FG, fPos, fNote, Mic, MicUI, analyzeMic, makeTracker, ...(typeof PT !== 'undefined' ? { PT, splitAbc, IDB, unpack } : {}) };
+if (/[?&]debug/.test(location.search)) window.__sax = { pitchMap, formOf, jumpText, pulseGrid, Rec, barAt, Player, AE, Groove, State, RT, Pulse, analyze, Score, SESSIONS, BLOCKS, LONGAS, exAbc, toggleIx, IX_OPEN, RENDER, App, TV, Finger, FG, fPos, fNote, Mic, MicUI, analyzeMic, makeTracker, ...(typeof PT !== 'undefined' ? { PT, splitAbc, IDB, unpack } : {}) };
 function boot(hot) {
   State.load(hot);
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) try { window.claude.hot.snapshot(() => ({ s: State.s })); } catch (e) { }

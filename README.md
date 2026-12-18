@@ -2,9 +2,18 @@
 
 Versão do site: aparece ao lado do nome, no topo (V1, V2…). Se depois de atualizar no GitHub o número não mudar, recarregue com Cmd+Shift+R.
 
-Site de estudo de sax tenor: plano de 4 semanas, leitura rítmica (Divisão), levadas brasileiras, teoria, dedilhado, repertório e a aba **Partituras**, onde você treina as músicas da banda: ouvir, tocar junto e fazer o teste.
+Site de estudo de sax tenor: plano de 4 semanas, leitura rítmica (Divisão), levadas brasileiras, teoria, dedilhado, repertório e a aba **Partituras**, onde você treina as músicas da banda.
 
-Nesta versão o **microfone funciona ao vivo**: nos testes de precisão a página ouve o seu sax e confere **a nota** e **o tempo** de cada ataque, com nota final de 0 a 100.
+O **microfone funciona ao vivo**: a página ouve o seu sax e confere **a nota** e **o tempo** de cada ataque, com nota final de 0 a 100.
+
+## Partituras: o que dá para fazer (V2)
+
+- **Player em cima da partitura**, fixo no topo enquanto você rola: Ouvir, Treinar, Pausar/Continuar, Parar, andamento e opções.
+- **Ouvir** toca as notas e os tempos da partitura, seguindo repetições, casas (1ª e 2ª), D.S., D.C., Coda e Fine. Uma linha vermelha (o cursor) anda pela partitura.
+- **Escolher de onde tocar a qualquer momento**: toque no espaço de um compasso (ou no número dele). Parado, o início vai para lá; tocando, a música pula para lá.
+- **Dedilhado**: toque numa nota.
+- **Treinar**: o cursor anda com o metrônomo (a contagem respeita a anacruse) enquanto você toca. No fim: nota, notas certas, tempo e o mapa de onde você acertou e errou. Se parar no meio, a nota vale até onde você tocou.
+- **Gravação do treino**: todo treino com microfone fica gravado. Ouça **a sua gravação** (com o cursor andando), **a versão certa** ou **as duas juntas** (com um controle de equilíbrio). Toque num compasso do resultado para ouvir só aquele trecho, seu e certo. As 8 gravações mais recentes de cada parte ficam guardadas no navegador; dá para baixar em WAV.
 
 ## Como publicar no GitHub Pages (uma vez só)
 
@@ -36,7 +45,7 @@ Para atualizar depois: na página do repositório, em cima da lista de arquivos,
 - Confira as notas ao lado da página. Se um compasso não fechar, o Leitor avisa e pede a correção para o Claude.
 - Para trazer a música para o site: escreva uma vez o endereço do seu site no Leitor e toque em **Abrir no meu site**. A música aparece sozinha em Partituras. Ou toque em **Copiar o texto** e cole em Partituras › **Colar as notas**.
 - O link abre no seu navegador padrão. Se você treina em outro navegador, use Copiar e Colar.
-- A leitura pode errar algumas notas: no site, corrija em **Corrigir notas (texto ABC)**, ou leia de novo a página no Leitor.
+- Com **Precisão máxima** ligada (o padrão), o Claude lê cada linha duas vezes, sem uma leitura ver a outra. Onde elas discordam, ele decide olhando o original ampliado, e no fim compara cada linha com o original. Isso pega quase todos os erros, mas nenhuma leitura automática é garantida: se um compasso ainda vier errado, use **Corrigir estes compassos** no Leitor ou **Corrigir notas (texto ABC)** no site.
 - As partituras ficam guardadas no navegador de cada aparelho. Elas não vão para o GitHub.
 
 ## Seu progresso
