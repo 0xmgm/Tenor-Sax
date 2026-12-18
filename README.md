@@ -11,13 +11,13 @@ Faça pelo computador: é mais fácil arrastar a pasta.
 1. Entre em [github.com](https://github.com) (a conta grátis serve).
 2. Clique no **+** no alto da página e em **New repository**. Dê um nome (por exemplo `sax`), deixe **Public** e clique em **Create repository**.
 3. Na página do repositório novo, clique em **uploading an existing file**.
-4. Arraste para lá **tudo o que está dentro desta pasta**: o `index.html`, a pasta `lib` (com os 5 arquivos dela) e o `README.md`. O arquivo `.nojekyll` é opcional.
+4. Arraste para lá o `index.html` e o `README.md`. O `index.html` é o que importa: o site inteiro está nele. A pasta `lib` é opcional (só serve para mostrar PDFs guardados no site; sem ela, o site busca o mesmo programa na internet).
 5. Clique em **Commit changes** e espere o envio terminar.
 6. Vá em **Settings** › **Pages** (no menu da esquerda, em "Code and automation").
 7. Em **Build and deployment**, em **Source**, escolha **Deploy from a branch**. Em **Branch**, escolha **main** e a pasta **/(root)**. Clique em **Save**.
 8. Espere 1 ou 2 minutos e recarregue a página de Settings › Pages: o endereço do site aparece no topo, algo como `https://seu-usuario.github.io/sax/`. Abra esse endereço no celular e no computador.
 
-Para atualizar depois: **Add file** › **Upload files**, arraste os arquivos novos (eles substituem os antigos) e **Commit changes**.
+Para atualizar depois: na página do repositório, em cima da lista de arquivos, clique em **Add file** › **Upload files**, arraste o `index.html` novo (ele substitui o antigo) e clique em **Commit changes**. Espere 1 ou 2 minutos e recarregue o site com Cmd+Shift+R.
 
 ## Microfone
 
@@ -46,5 +46,5 @@ O progresso do plano (exercícios marcados, BPMs, testes) fica salvo no navegado
 
 ## Licenças
 
-- [abcjs](https://github.com/paulrosen/abcjs) (MIT): desenho e tempo das partituras. Licença em `lib/abcjs-LICENSE.txt`.
+- [abcjs](https://github.com/paulrosen/abcjs) (MIT): desenho e tempo das partituras (vai dentro do `index.html`). Licença em `lib/abcjs-LICENSE.txt`.
 - [pdf.js](https://github.com/mozilla/pdf.js) (Apache 2.0): mostra os PDFs guardados no navegador. Licença em `lib/pdfjs-LICENSE.txt`.
